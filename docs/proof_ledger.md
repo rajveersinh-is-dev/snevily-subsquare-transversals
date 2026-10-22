@@ -14,10 +14,10 @@ here), *Conditional theorem*, *Conjecture*, *Heuristic*, *Computational evidence
 | L3 | For $A,B\subseteq\mathbb{Z}_n$, $X'\subseteq A$ with $\lvert X'\rvert=s$, and any set $F$ of $s-1$ symbols, the cells of $A\times B$ whose symbol lies outside $F$ contain a matching saturating $X'$ | **Proved theorem** (new contribution; consequence of Kneser) | `paper/main.tex` Lem 3.3 |
 | C1 | A **weaker** reformulation of Snevily's cyclic conjecture: no transversal $\Rightarrow$ $A$ (and $B$) is a union of cosets of an **even-order** subgroup of $\mathbb{Z}_n$; this suffices for the odd-order case | **Proved theorem** (reformulation; uses that a union of cosets of $H$ has size divisible by $\lvert H\rvert$) | `paper/main.tex` §5.1 |
 | C2 | Under C1, every odd-order subsquare of $\mathrm{Cay}(\mathbb{Z}_n)$, $n$ even, has a transversal | **Proved theorem** (conditional corollary) | `paper/main.tex` Cor 5.3 |
-| T4(i) | Snevily's cyclic conjecture holds for all even $n\le 40$, all $k\le 6$ | **Computational evidence** (exhaustive; script + raw output committed) | `paper/main.tex` Thm 4.1(i) |
-| T4(ii) | If $\mathrm{Cay}(\mathbb{Z}_n)_{A,B}$ has no transversal ($n\le40$, $k\le6$) then $A+t=A$, $B+t=B$ with $t=n/2$ | **Computational evidence** | Thm 4.1(ii) |
-| T4(iii) | Same range: $A$ and $B$ are periodic | **Computational evidence** | Thm 4.1(iv) |
-| T4(iv) | Same range: odd $k$ always admits a transversal | **Computational evidence** | Thm 4.1(v) |
+| T4(i) | Snevily's cyclic conjecture holds for all even $n\le40$ with $k\le2$, all even $n\le38$ with $k=3$, all even $n\le16$ with $k=4$, all even $n\le12$ with $k\in\{5,6\}$ | **Computational evidence** (exhaustive; 13,779,371 pairs; script + raw log committed) | `paper/main.tex` Thm 4.1(i) |
+| T4(ii) | If $\mathrm{Cay}(\mathbb{Z}_n)_{A,B}$ has no transversal (same range) then $A+t=A$, $B+t=B$ with $t=n/2$ | **Computational evidence** | Thm 4.1(ii) |
+| T4(iii) | Same range: $A$ and $B$ are periodic | **Computational evidence** | Thm 4.1(iii) |
+| T4(iv) | Same range: odd $k$ always admits a transversal | **Computational evidence** | Thm 4.1(iv) |
 | T5 | For all finite abelian groups of order $\le 24$ and $k=3$, every subsquare has a transversal | **Computational evidence** | `results/verification_report.md` |
 | L5 | "No transversal $\Rightarrow$ $A$ (and $B$) is a union of cosets of an **even-order** subgroup of $\mathbb{Z}_n$" | **Conjecture** (open; the identified missing lemma; strictly weaker than Snevily's conjecture and sufficient for the odd-order case) | `paper/main.tex` Lem 5.1 |
 

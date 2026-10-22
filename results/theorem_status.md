@@ -30,8 +30,8 @@ stated open lemma.
 **May cite as results of this project:** T1, T2, L3, C1, C2 (with C2 clearly stated as
 conditional on C1), and T4/T5 as computational verifications with the stated ranges.
 
-**May not cite as results:** the odd-order case in general (open), the aperiodicity
-lemma L5 (conjectural), anything about even orders $k\ge4$ (unproved), and any claim
+**May not cite as results:** the odd-order case in general (open), the involution
+criterion L5 (conjectural), anything about even orders $k\ge4$ (unproved), and any claim
 of priority for the elementary small cases (see `docs/novelty_audit.md` §5).
 
 ## Known gaps

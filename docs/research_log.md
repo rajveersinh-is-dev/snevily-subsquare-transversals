@@ -79,7 +79,8 @@ Scripts written (all in `experiments/src/`):
    sufficient (fails for $\mathbb{Z}_4$, $k=4$), so it cannot by itself yield a
    transversal.
 5. `verify_conjecture.py` — the main verifier: checks Snevily's conjecture, the
-   involution criterion and periodicity for even $n \le 40$, $k \le 6$.
+   involution criterion and periodicity for the ranges recorded in
+   `results/verification_report.md`.
 6. `abelian_scan.py` — enumerates **all** finite abelian groups (invariant-factor
    decomposition) up to a given order and checks transversals for $k \le 4$.
 
@@ -161,11 +162,67 @@ Three review personas were run against the draft (see `docs/adversarial_reviews.
 each objection and its resolution is recorded there. The novelty audit
 (`docs/novelty_audit.md`) records the searches performed and the caveats.
 
+### Phase 10 (self-audit) — defects found and repaired before the personas ran
+
+1. **The "odd ⇒ not periodic" inference was false.** An odd-cardinality set *can* be a
+   union of cosets of an odd-order subgroup (e.g. $\{0,2,4\}\subset\mathbb{Z}_6$ is a
+   coset of the order-$3$ subgroup). The chain "aperiodicity-failure $\Rightarrow$
+   periodicity $\Rightarrow$ (odd $\lvert A\rvert$) $\Rightarrow$ contradiction" was
+   therefore broken. **Repair:** the odd-order corollary is now derived from *even-order*
+   periodicity (Observation 5.2 $\Rightarrow$ Corollary 5.3), and the missing statement
+   was rewritten as the **involution criterion** (Lemma 5.2: no transversal
+   $\Rightarrow$ $A+t=A$, $B+t=B$ with $t=n/2$), with the implication proved as
+   Proposition 5.3.
+2. **The claimed computational range was infeasible.** The first attempt (even
+   $n\le40$, $k\le6$, no pruning) was estimated at $\sim10^{6}$ core-hours. **Repair:**
+   a `--max-pairs` guard was added (skipped cells are *reported*, not silently
+   dropped); the verified range is now stated exactly and the raw log committed.
+3. **The paper's header comment claimed full machine verification of the
+   mathematics**, contradicting the reproducibility section. **Repair:** corrected.
+
+### Phase 10 (reviewer personas) — substantive objections
+
+The senior-editor persona returned a full report (recorded in
+`docs/adversarial_reviews.md`) and identified, in addition to the above:
+
+4. **The state of the art was misstated.** Müyesser–Pokrovskiy's threshold $n_0$ is on
+   the **subsquare size** $|A|=|B|=n$, not on the order of the ambient group (their
+   Theorem 1.5 is even stated for arbitrary groups). The project had presented a
+   *bounded-size residual* as an "untouched infinite class". **Repair:** the framing
+   was corrected everywhere; the project now presents itself as working in the
+   bounded-size regime that the published theorem leaves open.
+5. **The title stated a false claim** ("Odd-order subsquares ... have transversals" —
+   false for $\mathbb{Z}_4$, $k=4$). **Repair:** retitled, and the abstract rewritten
+   to the defensible claim.
+6. **The missing lemma was already implied by a published conjecture** (M&P's
+   Conjecture 7.1), so presenting it as "the exact statement our analysis points to"
+   misattributed priority. **Repair:** the manuscript now says explicitly that L5 is a
+   special case of that published conjecture, and the contribution is framed as
+   isolating what must be proved in the residual regime.
+7. **The novelty claim on the Hall-type lemma (L3) was not defensible** (it is a
+   three-line consequence of Cauchy–Davenport and is used in no proof). **Repair:**
+   the claim is withdrawn in the abstract, the novelty audit and the prior-work
+   section.
+8. **Prior art was missing** (Fanaï, Gao–Wang, van Rees, Cavenagh–Wanless,
+   Kuhl–McGinn–Schroeder). **Repair:** all five are now cited with explicit
+   statements of what they do and do not subsume; two of the bibliographic entries are
+   flagged as *cited from a reviewer report and not independently verified*.
+9. **The non-cyclic extension of L5 is false** (the Akbari–Alipour obstruction). This
+   was already noted in the manuscript, but the editor's argument was sharper and has
+   been recorded as Remark 5.4.
+
+The reviewer's remaining objections (no independent verification of the hand proofs;
+novelty of the $3\times3$ statement not established; the small computational range)
+are recorded as *unresolved* in `docs/adversarial_reviews.md` and in
+`docs/limitations.md`.
+
 ## Known gaps at the end of the project
 
-* The general odd-$k$ case (Corollary 5.4 of the paper) is **not** proved.
-* Lemma 5 (aperiodicity ⟹ transversal) is **open**; it is the single missing step.
-* Even orders $k \ge 4$ are not classified.
+* The general odd-$k$ case (Corollary 1.4 of the paper) is **not** proved; it is
+  proved for subsquares of order $3$ and verified computationally over the stated
+  range.
+* Lemma 5.2 (the involution criterion) is **open**; it is the single missing step.
+* Even orders $k\ge4$ are not classified.
 * No formal verification was performed (no proof assistant in the environment).
 * The manuscript has not been typeset (no LaTeX available); the `.tex` source is
-  syntactically checked by eye only.
+  checked by a static checker (`experiments/tests/check_tex.py`) only.

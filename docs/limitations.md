@@ -11,9 +11,10 @@ deliberately blunt.
 2. **The odd-order case in general is not proved.** "Every odd-order subsquare of
    $\mathrm{Cay}(\mathbb{Z}_n)$ has a Latin transversal" is *not* established. It is
    proved for order $3$ (Theorem T1, and only for $3$ — order $5$ and above are open),
-   and verified computationally for even $n\le40$, $k\le6$.
-3. **Lemma L5 (aperiodicity $\Rightarrow$ transversal) is open.** It is stated as the
-   missing step, not as a result. If it were proved, the odd-order case would follow;
+   and verified computationally for all even $n\le40$ with $k\le2$, all even $n\le38$ with $k=3$, all even $n\le16$ with $k=4$, all even $n\le12$ with $k\in\{5,6\}$.
+3. **Lemma L5 (the involution criterion) is open.** It is stated as the missing step,
+   not as a result. If it were proved, the odd-order case would follow for all
+   subsquare sizes;
    nothing in this repository proves it.
 4. **Even orders $k\ge4$ are not classified.** The conjectured classification (the only
    obstruction is a translate of the subgroup of order $k$, which requires $k\mid n$) is
@@ -40,8 +41,8 @@ deliberately blunt.
 9. The scripts in `experiments/src/` enumerate finite instances. A successful run
    establishes only that the enumerated instances behave as reported. It does **not**
    establish any theorem about infinitely many objects. In particular, the
-   machine-verified range ($n\le40$, $k\le6$) is *evidence* for the aperiodicity
-   lemma, not a proof of it.
+   machine-verified range is *evidence* for the involution criterion, not a proof
+   of it.
 10. The computations are exhaustive over the stated ranges, but the ranges are small;
     the conjecture holds for *all* $n$ and $k$, and no extrapolation is claimed.
 
