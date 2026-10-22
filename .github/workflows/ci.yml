@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Exhaustive verification (fast range)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Regression tests
+        run: python experiments/tests/test_all.py
+      - name: Cyclic verification (n <= 16, k <= 4)
+        run: python experiments/src/verify_conjecture.py --nmax 16 --kmax 4 --max-pairs 4000000
+      - name: Abelian verification (order <= 12, k <= 3)
+        run: python experiments/src/abelian_scan.py --maxorder 12 --kmax 3
+      - name: LaTeX build (if a toolchain is available)
+        run: |
+          if command -v pdflatex >/dev/null 2>&1; then
+            cd paper && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
+          else
+            echo "pdflatex not available on this runner; skipping the PDF build."
+            echo "NOTE: the manuscript has therefore not been typeset by CI either."
+          fi
+      - name: Check that the status documents declare the open problem
+        run: |
+          grep -q "OPEN" results/theorem_status.md
+          grep -q "not proved" docs/limitations.md || grep -q "Not proved" docs/limitations.md
+          echo "Status declarations present."

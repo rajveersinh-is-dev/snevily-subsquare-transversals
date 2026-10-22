@@ -1,0 +1,66 @@
+# Proof ledger
+
+Status of every claim used or made in this project. Categories follow the mission's
+taxonomy: *Established fact* (trusted source), *Proved theorem* (complete argument
+here), *Conditional theorem*, *Conjecture*, *Heuristic*, *Computational evidence*,
+*Unverified idea*, *Known result*, *New contribution*.
+
+## Results claimed by this project
+
+| ID | Statement | Status | Where |
+|---|---|---|---|
+| T1 | Every $3\times3$ subsquare of $\mathrm{Cay}(G)$ ($G$ any finite abelian group) has a Latin transversal | **Proved theorem** (new contribution; hand proof, cross-checked by exhaustive computation) | `paper/main.tex` Thm 3.1 |
+| T2 | A $2\times2$ subsquare of $\mathrm{Cay}(G)$ has no transversal iff row set and column set are translates of the same order-$2$ subgroup | **Proved theorem** (new contribution) | `paper/main.tex` Thm 3.2 |
+| L3 | For $A,B\subseteq\mathbb{Z}_n$, $X'\subseteq A$ with $\lvert X'\rvert=s$, and any set $F$ of $s-1$ symbols, the cells of $A\times B$ whose symbol lies outside $F$ contain a matching saturating $X'$ | **Proved theorem** (new contribution; consequence of Kneser) | `paper/main.tex` Lem 3.3 |
+| C1 | Equivalent reformulation of Snevily's cyclic conjecture: no transversal $\Rightarrow$ $A$ and $B$ periodic | **Proved theorem** (equivalence; uses Hall's sum criterion for the converse direction) | `paper/main.tex` §5.1 |
+| C2 | If C1 holds, every odd-order subsquare of $\mathrm{Cay}(\mathbb{Z}_n)$, $n$ even, has a transversal | **Proved theorem** (conditional corollary) | `paper/main.tex` Cor 5.2 |
+| T4(i) | Snevily's cyclic conjecture holds for all even $n\le 40$, all $k\le 6$ | **Computational evidence** (exhaustive; script + raw output committed) | `paper/main.tex` Thm 4.1(i) |
+| T4(ii) | If $\mathrm{Cay}(\mathbb{Z}_n)_{A,B}$ has no transversal ($n\le40$, $k\le6$) then $A+t=A$, $B+t=B$ with $t=n/2$ | **Computational evidence** | Thm 4.1(ii) |
+| T4(iii) | Same range: $A$ and $B$ are periodic | **Computational evidence** | Thm 4.1(iv) |
+| T4(iv) | Same range: odd $k$ always admits a transversal | **Computational evidence** | Thm 4.1(v) |
+| T5 | For all finite abelian groups of order $\le 24$ and $k=3$, every subsquare has a transversal | **Computational evidence** | `results/verification_report.md` |
+| L5 | "If $A$ is aperiodic then $\mathrm{Cay}(\mathbb{Z}_n)_{A,B}$ has a transversal" | **Conjecture** (open; the identified missing lemma) | `paper/main.tex` Lem 5.1 |
+
+## Established facts used (with hypotheses checked)
+
+| Fact | Source | Hypotheses as used | Check |
+|---|---|---|---|
+| Kneser / Cauchy–Davenport for cyclic groups: $\lvert X+Y\rvert\ge\min(n,\lvert X\rvert+\lvert Y\rvert-1)$ | Kneser (1953) | $X,Y\neq\emptyset$ in $\mathbb{Z}_n$ | Used in Lem 3.3 with $X=S$, $Y=B'$, $\lvert S\rvert=s\le n$, $\lvert B'\rvert\ge1$; then $\min(n,s+\lvert B'\rvert-1)\ge\min(n,s)=s$ ✔ |
+| Marshall Hall's diagonal criterion: the Cayley table of an abelian group $G$ of order $n$ has a diagonal with prescribed symbol list $(b_i)$ iff $\sum b_i=0$ | Wanless (2010) Thm 6.5 (M. Hall Jr. 1952) | abelian $G$; list of length $\lvert G\rvert$ | Used to explain *why* the even-order obstruction has even order (sum of elements of an even cyclic group = its unique involution $\neq0$) ✔ |
+| Arsovski: every square submatrix of the Cayley table of an abelian group of **odd order** has a transversal | Wanless (2010) Thm 10.9 | ambient group of odd order | Used only to locate the gap; **not** used in any proof here ✔ |
+| Snevily (1999) Conj. 1 (even cyclic case) | AMM 106 (1999) | $G\cong\mathbb{Z}_{2k}$ | Restated in `docs/problem_statement.md` ✔ |
+| Müyesser–Pokrovskiy (2025) Thm 1.4 (large-$n$ classification), Conj. 7.1 (all-$n$ version) | Invent. Math. 2025, arXiv:2204.09666 | abelian $G$, $n\ge n_0$ | Cited for status only ✔ |
+
+## Refuted hypotheses (kept for the record)
+
+| Hypothesis | Test | Outcome |
+|---|---|---|
+| "The number of transversals of an odd-order subsquare is odd" | `transversal_search.py` | **False**: $\mathbb{Z}_4$, $k=3$: all 16 subsquares have an *even* positive number of transversals |
+| "A subsquare has a diagonal with prescribed symbols iff the sums match" (generalising Hall) | `hall_subsquare_test.py` | **False**: 121 037 counterexamples ($n\le8$, $k\le4$) |
+| "The sum condition (∃ $k$-subset of $A+B$ with sum $=\sum A+\sum B$) suffices" | `sum_criterion_test.py` | **False** ($\mathbb{Z}_4$, $k=4$) |
+| "A local swap of a non-involution-type collision never increases the number of collisions" | analytical | **False** (change is $m_u+m_v-1\ge0$); route abandoned |
+
+## Explicitly *not* used (because not verified to primary source)
+
+* Aharoni–Berger / Aharoni–Haxell rainbow-matching theorems — mentioned as the likely
+  tool for a complete solution, but **no proof here relies on them**, and the exact
+  hypotheses were not verified against a primary source.
+* Drisko's theorem (1998) — same treatment.
+* Any unrefereed 2026 "AI proof" claims (OpenAI mathematics release, Oct 2026; also
+  the claimed proofs of Erdős–Straus, Harborth–Hill, Erdős–Gallai cycle decomposition).
+
+## Dependency graph
+
+```
+Kneser (1953)  ──────────────────────────►  L3 (Lem 3.3)
+                                              │
+Marshall Hall (1952) ─► (explains parity) ──┼──► C1 (equivalence)
+                                              │
+elementary case analysis ───────────────────► T1 (Thm 3.1)   [independent of L3]
+                                              │
+elementary case analysis ───────────────────► T2 (Thm 3.2)   [independent of L3]
+                                              │
+T1 + T2 + exhaustive computation ───────────► L5 is the remaining gap
+                                              │
+                              L5  ──────────► C2 = Corollary 5.2 (odd order case)
+```

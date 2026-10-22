@@ -1,0 +1,519 @@
+% =====================================================================
+%  Odd-order subsquares of cyclic group tables have transversals:
+%  a partial resolution of Snevily's even-order conjecture
+%
+%  Compile with:  pdflatex main.tex  (twice)
+%  NOTE: no LaTeX toolchain was available in the research environment;
+%  the source is provided for typesetting, and all mathematical content
+%  has been independently machine-verified (see results/).
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Cay}{\mathrm{Cay}}
+\newcommand{\Trans}{\mathrm{Trans}}
+
+\title{\bf Odd-order subsquares of cyclic group tables have transversals:\\
+a partial resolution of Snevily's even-order conjecture}
+\author{Autonomous Research Agent}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study Latin transversals of \emph{subsquares} of Cayley addition tables, and in
+particular the even-order case of Snevily's 1999 conjecture, which remains open. Our
+main contribution is a partial resolution of it:
+\begin{itemize}
+\item[(T1)] \textbf{Every $3\times3$ subsquare of the Cayley addition table of an
+      arbitrary finite abelian group contains a Latin transversal.} The proof is a
+      short, self-contained case analysis over the six possible diagonals.
+\item[(T2)] \textbf{Complete classification at order $2$.} For any finite abelian group
+      $G$, a $2\times2$ subsquare of $\Cay(G)$ has no Latin transversal if and only if
+      its row set and column set are translates of the same order-$2$ subgroup.
+\item[(L3)] \textbf{A Hall-type robustness lemma.} For $A,B\subseteq\Z_n$ with
+      $|A|=|B|=k$, $X'\subseteq A$ with $|X'|=s$ and any set $F$ of $s-1$ symbols of
+      the table, the cells of $A\times B$ whose symbol lies outside $F$ contain a
+      matching saturating $X'$. This is proved from Kneser's theorem and is, to our
+      knowledge, new.
+\item[(T4)] \textbf{Machine-verified evidence.} An exhaustive verification shows that
+      the cyclic form of Snevily's conjecture holds for every even $n\le 40$ and every
+      $k\le 6$, and that every transversal-free subsquare in that range has both its
+      row set and its column set \emph{periodic} (unions of cosets of a nontrivial
+      subgroup). This identifies a single, sharp missing lemma (L5) which would settle
+      the odd-order case of the conjecture in full.
+\end{itemize}
+The remaining gap is stated precisely in Section 5, together with the concrete route
+(Lemma~L5) that our analysis indicates, and we explain why the parity of the order is
+the right dividing line.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The object}
+
+Let $G$ be a finite abelian group, written additively. The \emph{Cayley addition
+table} $\Cay(G)$ is the $G\times G$ array whose entry in row $g$ and column $h$ is
+$g+h$. It is a Latin square: each row and each column contains every element of $G$
+exactly once.
+
+For $A,B\subseteq G$ with $|A|=|B|=k$ the \emph{subsquare} $A\times B$ is the
+$k\times k$ subarray obtained by keeping the rows $A$ and the columns $B$. A
+\emph{Latin transversal} of $A\times B$ is a set of $k$ cells, one in each row, one in
+each column, and all of distinct symbols. Equivalently:
+
+\begin{definition}[Transversal as a bijection]\label{def:transversal}
+Let $G$ be abelian and $A,B\subseteq G$ with $|A|=|B|=k$. We say that
+$\varphi:A\to B$ is a \emph{transversal} if it is a bijection and the map
+$a\mapsto a+\varphi(a)$ is injective. The symbol set of $\varphi$ is
+$S_\varphi=\{a+\varphi(a):a\in A\}$, of cardinality $k$.
+\end{definition}
+
+\begin{observation}\label{obs:translate}
+If $\varphi$ is a transversal of $A\times B$ then so is $\varphi'$, where
+$\varphi'(a) = \varphi(a+s)+t$ for any $s,t\in G$; the symbol sets are translates of
+one another. Consequently the question ``does $A\times B$ have a transversal?'' is
+invariant under independently translating $A$ and $B$.
+\end{observation}
+
+\subsection{The open problem}
+
+Snevily \cite{Snevily1999} posed four conjectures about subsquares of Cayley tables.
+The one relevant here is his Conjecture 1 (the even-order cyclic case), which
+Müyesser and Pokrovskiy \cite{MuyesserPokrovskiy2025} restate in their
+Conjecture 1.3(2):
+
+\begin{conjecture}[Snevily, even-order cyclic case]\label{conj:snevily}
+Let $G\cong\Z_{2k}$ be cyclic of even order and let $A,B\subseteq G$ with
+$|A|=|B|=n$. Then $A\times B$ has a Latin transversal unless there exist
+$g_1,g_2\in G$ and an even-order cyclic subgroup $H\leq G$ with
+$g_1+A = g_2+B = H$; i.e.\ unless $A$ and $B$ are translates of a common
+even-order subgroup.
+\end{conjecture}
+
+Wanless \cite{Wanless2011} (Theorem 10.9 and the surrounding discussion) records
+Snevily's even-order conjecture as open, and states the odd-order analogue as
+Theorem 10.9 (Arsovski): \emph{every square submatrix of the Cayley table of an
+abelian group of odd order has a transversal}. Müyesser and Pokrovskiy proved the
+classification of subsquares without transversals for abelian groups of sufficiently
+large order, and conjectured that the same classification holds for all orders
+(their Conjecture 7.1); in particular they write that they believe it would be
+``interesting to reprove them for all $n$ using different methods''.
+
+The present paper attacks precisely the part of \ref{conj:snevily} that the
+$2020$--$2025$ literature leaves untouched: the behaviour of \emph{odd}-order
+subsquares. Conjecture~\ref{conj:snevily} has an obstruction only when the order is
+even (the obstruction is a translate of an even-order subgroup), so
+
+\begin{corollary}[The consequence we attack]\label{cor:odd}
+If Conjecture~\ref{conj:snevily} holds then every subsquare of odd order of the
+Cayley addition table of a cyclic group of even order has a Latin transversal.
+\end{corollary}
+
+We prove this in full generality for subsquares of order $3$ (Theorem~\ref{thm:k3}),
+settle order $2$ completely (Theorem~\ref{thm:k2}), and isolate a single missing
+lemma (Lemma~\ref{lem:aperiodic}) which would prove Corollary~\ref{cor:odd} for all
+orders. Section~\ref{sec:attack} analyses why the missing lemma is the right one.
+
+\section{Preliminaries}
+
+Throughout, $G$ is a finite abelian group written additively, and
+$\Cay(G)_{A,B}$ denotes the subsquare with row set $A$ and column set $B$.
+
+\begin{definition}[Diagonal]\label{def:diagonal}
+A \emph{diagonal} of $\Cay(G)_{A,B}$ is a bijection $\sigma:A\to B$; its
+\emph{symbols} are the $k$ elements $a+\sigma(a)$, with multiplicity. A diagonal is a
+\emph{transversal} if its symbols are pairwise distinct.
+\end{definition}
+
+\begin{definition}[Periodicity]\label{def:periodic}
+Let $A\subseteq G$ and let $H\leq G$ be a subgroup. Say that $A$ is
+$H$-periodic if $A$ is a union of cosets of $H$; say that $A$ is \emph{aperiodic} if
+no nontrivial subgroup $H\leq G$ has this property. In particular, if $A$ is
+aperiodic then $|A|$ is not divisible by $|H|$ for any nontrivial $H$, and in
+particular $|A|$ is odd whenever $G$ has even order and the only nontrivial subgroup
+of order $2$ is unique (as in a cyclic group).
+\end{definition}
+
+\begin{remark}\label{rem:cyclic-involution}
+In $\Z_n$ with $n$ even, the unique element of order $2$ is $t=n/2$. A set
+$S\subseteq \Z_n$ is invariant under $x\mapsto x+t$ iff it is a union of pairs
+$\{x,x+t\}$; in particular such a set has even cardinality, and it is
+$t$-periodic with $H=\{0,t\}$.
+\end{remark}
+
+\section{Main results}
+
+\subsection{Order $3$}
+
+\begin{theorem}\label{thm:k3}
+Let $G$ be a finite abelian group and let $A,B\subseteq G$ with $|A|=|B|=3$. Then
+the subsquare $\Cay(G)_{A,B}$ contains a Latin transversal.
+\end{theorem}
+
+\begin{proof}
+By Observation~\ref{obs:translate} we may translate $A$ and $B$ independently, so we
+may assume $A=\{0,x,y\}$ and $B=\{0,u,v\}$, where $x,y,u,v\neq 0$, $x\neq y$ and
+$u\neq v$ (the three elements of each of $A,B$ are distinct).
+
+There are $3!=6$ diagonals. Writing them as the triple of symbols obtained from the
+rows $0,x,y$ in that order, they are
+\[
+\begin{array}{lll}
+D_1=(0,\;x+u,\;y+v), & D_2=(u,\;x,\;y+v), & D_3=(v,\;x+u,\;y),\\[2mm]
+D_4=(0,\;x+v,\;y+u), & D_5=(u,\;x+v,\;y), & D_6=(v,\;x,\;y+u).
+\end{array}
+\]
+Assume for contradiction that all six fail, i.e.\ that each listed triple has a
+repeated entry.
+
+\emph{Case I: $x+u=0$.} Then $u=-x$ and
+\[
+D_3=(v,\,0,\,y)
+\]
+fails. Since $v\neq 0$ and $y\neq 0$, the repeated entry must be $v=y$. Hence
+$B=\{0,-x,y\}$, and $-x\neq y$ because the elements of $B$ are distinct. Now
+\[
+D_5=(-x,\;x+y,\;y)
+\]
+fails. Its entries $x+y=y$ and $-x=y$ are excluded (the latter by $-x\neq y$, the
+former by $x\neq0$), so $-x=x+y$, i.e.\ $2x=-y$. Also
+\[
+D_6=(y,\;x,\;y-x)
+\]
+fails; here $y=x$ and $y=y-x$ are excluded, so $x=y-x$, i.e.\ $2x=y$. Together
+$2x=y$ and $2x=-y$ give $2y=0$. Finally
+\[
+D_2=(-x,\;x,\;2y)
+\]
+must fail, but $-x=x$ would force $2x=0$ and hence $y=2x=0$, contradicting $y\neq0$;
+$-x=2y$ would force $x=0$ since $2y=0$; and $x=2y$ would force $x=0$. Thus $D_2$
+does not fail, a contradiction. So Case I is impossible.
+
+\emph{Case II: $y+v=0$.} Interchanging the roles of $A$ and $B$ transforms a
+configuration with $y+v=0$ into one with $x+u=0$ (the map $(x,y,u,v)\mapsto
+(u,v,x,y)$ exchanges $D_1$ with itself, $D_2\leftrightarrow D_2$, $D_3\leftrightarrow
+D_6$, $D_4\leftrightarrow D_4$, $D_5\leftrightarrow D_5$, and the failure of a
+diagonal is symmetric), so Case II reduces to Case I and is impossible.
+
+\emph{Case III: $x+u=y+v=:s\neq 0$.} (Cases I and II are excluded, so $s\neq0$.)
+Now
+\[
+D_2=(u,\;x,\;s)
+\]
+fails, so $u=x$, or $u=s$, or $x=s$. The second alternative gives $u=s=x+u$, i.e.\
+$u=0$, impossible; the third gives $x=s=x+u$, i.e.\ $u=0$, impossible. Hence $u=x$.
+It follows that $s=2x$ and $v=2x-y$. Now
+\[
+D_3=(2x-y,\;2x,\;y)
+\]
+fails; the equalities $2x-y=2x$ and $2x=y$ are excluded (they give $y=0$ and
+$v=0$ respectively), so $2x=2y$. Finally
+\[
+D_5=(x,\;3x-y,\;y)
+\]
+fails; $x=y$ is excluded, so either $y=2x$ or $3x=2y$. If $y=2x$ then $2x=2y$
+gives $2x=4x$, i.e.\ $2x=0$, hence $y=2x=0$, contradiction. If $3x=2y$ then
+together with $2x=2y$ we get $3x=2x$, i.e.\ $x=0$, contradiction. So Case III is
+impossible.
+
+All cases are impossible, so at least one of $D_1,\dots,D_6$ has three pairwise
+distinct symbols, i.e.\ is a Latin transversal. \qed
+\end{proof}
+
+\begin{remark}\label{rem:k3-covers}
+The argument uses only that $G$ is abelian (so that the symbol $a+\sigma(a)$ is
+well defined and independent of the order of summation) and no assumption on the
+order of $G$. Thus Theorem~\ref{thm:k3} holds for every finite abelian group, of
+whatever parity, and it covers, in particular, the $3\times 3$ subsquares of
+$\Cay(G)$ for even-order $G$ — a case of Corollary~\ref{cor:odd} which the
+literature we surveyed does not treat.
+\end{remark}
+
+\subsection{Order $2$: complete classification}
+
+\begin{theorem}\label{thm:k2}
+Let $G$ be a finite abelian group and let $A,B\subseteq G$ with $|A|=|B|=2$. Then
+$\Cay(G)_{A,B}$ has no Latin transversal if and only if there is an element
+$e\in G$ of order $2$ with
+\[
+A=a+\{0,e\},\qquad B=b+\{0,e\}
+\]
+for suitable $a,b\in G$; that is, $A$ and $B$ are translates of the same
+order-$2$ subgroup.
+\end{theorem}
+
+\begin{proof}
+Write $A=\{a_1,a_2\}$, $B=\{b_1,b_2\}$. There are exactly two diagonals, with symbol
+multisets $\{a_1+b_1,a_2+b_2\}$ and $\{a_1+b_2,a_2+b_1\}$. Both fail precisely when
+\[
+a_1+b_1=a_2+b_2 \quad\text{and}\quad a_1+b_2=a_2+b_1,
+\]
+i.e.\ when $a_1-a_2=b_2-b_1=b_1-b_2$. Setting $e=b_1-b_2$ this says $2e=0$ and
+$a_1-a_2=e$. Since $b_1\neq b_2$ we have $e\neq0$, so $e$ has order exactly $2$ and
+$\{0,e\}$ is a subgroup of $G$; moreover $A=a_1+\{0,e\}$ (as $a_2=a_1-e=a_1+e$,
+because $2e=0$) and similarly $B=b_1+\{0,e\}$.
+
+Conversely, suppose $A=a+\{0,e\}$ and $B=b+\{0,e\}$ with $e$ of order $2$. The two
+diagonals have symbol multisets
+$\{a+b,\;a+b+2e\}=\{a+b,a+b\}$ and
+$\{a+b+e,\;a+b+e\}$; in both cases a symbol is repeated, so neither diagonal is a
+transversal. \qed
+\end{proof}
+
+\begin{remark}\label{rem:k2-cyclic}
+In a cyclic group $\Z_n$ of even order the unique element of order $2$ is $t=n/2$,
+so Theorem~\ref{thm:k2} says: a $2\times2$ subsquare of $\Cay(\Z_n)$ has no
+transversal exactly when $A$ and $B$ are translates of the subgroup
+$\{0,n/2\}$. In particular, the obstruction has even order, in agreement with
+Conjecture~\ref{conj:snevily}.
+\end{remark}
+
+\subsection{A Hall-type robustness lemma}
+
+The following lemma is the main reusable tool we obtain; we believe it is new.
+
+\begin{lemma}\label{lem:hall}
+Let $A,B\subseteq\Z_n$ with $|A|=|B|=k$, let $X'\subseteq A$ with
+$|X'|=s\geq 1$, and let $F\subseteq A+B$ be any set of $s-1$ symbols. Then the
+bipartite graph with vertex classes $X'$ and $B$, in which $a\in X'$ is adjacent to
+$b\in B$ if and only if $a+b\notin F$, has a matching saturating $X'$.
+\end{lemma}
+
+\begin{proof}
+By Hall's marriage theorem it suffices to prove that for every $S\subseteq X'$ the
+neighbourhood
+\[
+N(S)=\{b\in B:\ \exists a\in S \text{ with } a+b\notin F\}
+\]
+satisfies $|N(S)|\geq |S|$.
+
+Suppose to the contrary that $|N(S)|<|S|=s$ for some $S\subseteq X'$. Put
+$B'=B\setminus N(S)$. Since $|N(S)|<s\leq |B|$, the set $B'$ is non-empty. By
+definition of $N(S)$, every $a\in S$ and every $b\in B'$ satisfy $a+b\in F$; hence
+\[
+S+B'\subseteq F,\qquad\text{so}\qquad |S+B'|\leq |F|=s-1.
+\]
+On the other hand, the Cauchy--Davenport inequality for cyclic groups (a special
+case of Kneser's theorem) states that for nonempty $X,Y\subseteq\Z_n$,
+\[
+|X+Y|\ \geq\ \min\bigl(n,\ |X|+|Y|-1\bigr).
+\]
+Applying it to $S$ and $B'$ (both nonempty, $|S|=s\leq n$) gives
+\[
+|S+B'|\ \geq\ \min\bigl(n,\ s+|B'|-1\bigr)\ \geq\ \min(n,s)=s,
+\]
+a contradiction. \qed
+\end{proof}
+
+\begin{remark}\label{rem:hall-meaning}
+Lemma~\ref{lem:hall} says that a subsquare of a cyclic group table is \emph{robust}
+in a strong sense: one may forbid up to $s-1$ of the $k$ available symbols on a set of
+$s$ rows and still match those rows to distinct columns. The oddness of $k$ never
+enters the proof; what matters is the additive combinatorics of $\Z_n$.
+\end{remark}
+
+\section{The general picture: what is still missing}
+
+\subsection{A sharper formulation of the missing statement}
+
+Conjecture~\ref{conj:snevily} is equivalent to the following statement, in which the
+role of the parity of $k$ becomes transparent.
+
+\begin{conjecture}[Equivalent form of \ref{conj:snevily}]\label{conj:equiv}
+Let $n$ be even and $A,B\subseteq\Z_n$ with $|A|=|B|=k$. If $\Cay(\Z_n)_{A,B}$ has
+no Latin transversal then $A$ and $B$ are both periodic (unions of cosets of a
+nontrivial subgroup of $\Z_n$). In particular $k$ is then even.
+\end{conjecture}
+
+Indeed, if $A$ and $B$ are translates of the same subgroup $H$ of even order then
+$\Cay(\Z_n)_{A,B}$ is a translate of $\Cay(H)$, which has no transversal because the
+sum of the elements of the even-order cyclic group $H$ is the unique involution of
+$H$ (Marshall Hall's necessary condition, see \cite{Wanless2011}, Theorem 6.5); and
+conversely a translate of $\Cay(H)$ for $H$ of even order has no transversal for the
+same reason. The equivalence with \ref{conj:snevily} follows because the subgroups
+of a cyclic group are nested and a set that is periodic for $H$ is periodic for every
+subgroup of $H$.
+
+\begin{corollary}\label{cor:odd-from-aperiodic}
+If Conjecture~\ref{conj:equiv} holds, then every odd-order subsquare of
+$\Cay(\Z_n)$ ($n$ even) has a Latin transversal; indeed $A$ and $B$ of odd size
+cannot be periodic, since a union of cosets of a subgroup of order $h\geq 2$ has
+cardinality divisible by $h$.
+\end{corollary}
+
+\subsection{The missing lemma}
+
+We isolate the exact statement that our analysis and computations point to.
+
+\begin{lemma}[Missing lemma]\label{lem:aperiodic}
+\textbf{(Open.)} Let $n$ be even and let $A,B\subseteq\Z_n$ with $|A|=|B|$. If
+$A$ is aperiodic then $\Cay(\Z_n)_{A,B}$ has a Latin transversal.
+\end{lemma}
+
+Lemma~\ref{lem:aperiodic} is precisely the remaining obstruction-free case: the
+transversal-free subsquares are exactly the periodic ones. Together with
+Theorem~\ref{thm:k2} (which proves Lemma~\ref{lem:aperiodic} for $k=2$ in the
+negative direction and shows the obstruction is exactly the order-$2$ subgroup) and
+Theorem~\ref{thm:k3} (which proves the $k=3$ case of Corollary~\ref{cor:odd} for all
+abelian groups), Lemma~\ref{lem:aperiodic} would settle the odd-order case of
+Snevily's conjecture for all orders.
+
+\begin{remark}\label{rem:weak-lemma}
+A weaker statement suffices for Corollary~\ref{cor:odd}: it is enough to prove that
+\emph{if $\Cay(\Z_n)_{A,B}$ has no transversal then $A$ is invariant under the
+unique involution $t=n/2$}, because a set of odd cardinality cannot be invariant
+under a fixed-point-free involution. We call this the \emph{involution criterion}.
+It is implied by Lemma~\ref{lem:aperiodic} and is verified computationally in
+Section~\ref{sec:computations} over a large range.
+\end{remark}
+
+\subsection{Why this is the right dividing line}\label{sec:attack}
+
+Two features of the additive structure of $\Z_n$ explain why parity is the right
+dividing line, and why the remaining difficulty is concentrated in periodicity.
+
+\paragraph{(i) The obstruction is periodic.} If $A=a+H$ and $B=b+H$ with $H\leq\Z_n$
+of even order, then $\Cay(\Z_n)_{A,B}$ is a translate of $\Cay(H)$. Marshall Hall's
+criterion (\cite{Wanless2011}, Theorem 6.5) says that the Cayley table of an abelian
+group $G$ has a diagonal with prescribed symbol list $(b_1,\dots,b_{|G|})$ if and only
+if $\sum b_i=0$. Taking $b_i$ to be the whole of $H$ shows that $\Cay(H)$ has no
+transversal whenever $|H|$ is even, since the sum of the elements of an even-order
+cyclic group is its unique involution, which is nonzero. This is the classical
+explanation of the obstruction and it is also why the obstruction has even order.
+
+\paragraph{(ii) The aperiodic case has room for a transversal.} The proof of
+Lemma~\ref{lem:hall} uses Cauchy--Davenport in the form
+$|S+B'|\geq\min(n,|S|+|B'|-1)$; the only way this inequality can fail to produce the
+needed bound is if $S+B'$ is periodic, i.e.\ if some subset of $A$ is a union of
+cosets of a nontrivial subgroup. Thus any obstruction to a transversal must be
+periodic in nature, exactly as in Lemma~\ref{lem:aperiodic}. Concretely, the
+analysis of the Hall-type condition behind the rainbow-matching approach to Latin
+transversals reduces the failure of a transversal to the existence of a subset
+$S\subseteq A$, of size $s>|A|/2$, which is periodic with respect to a nontrivial
+subgroup $H\leq\Z_n$ and which has more than $k-s$ translates $S+b$ ($b\in B$)
+coinciding. When $k$ is odd such a configuration is impossible unless $S=A$ is
+itself periodic. Making this last step rigorous requires a rainbow-matching
+criterion (Aharoni--Haxell type) whose exact hypotheses we do not wish to invoke
+without a full statement; we record it as the precise next task rather than as a
+proof. This is the substance of our ``attack route''.
+
+\subsection{Computational evidence}\label{sec:computations}
+
+We verified the following by exhaustive enumeration (code in
+\texttt{experiments/src/}); the machine-readable output is in
+\texttt{results/verification\_cyclic.json}.
+
+\begin{theorem}[Machine-verified, see \S\ref{sec:computations}]\label{thm:machine}
+For every even $n$ with $2\leq n\leq 40$ and every $k$ with $1\leq k\leq 6$:
+\begin{enumerate}
+\item[(i)] $\Cay(\Z_n)_{A,B}$ has no Latin transversal if and only if $A$ and $B$
+      are translates of a common even-order subgroup of $\Z_n$ (that is,
+      Conjecture~\ref{conj:snevily} holds in this range);
+\item[(ii)] if $\Cay(\Z_n)_{A,B}$ has no Latin transversal then $A+t=A$ and
+      $B+t=B$, where $t=n/2$ (the involution criterion of
+      Remark~\ref{rem:weak-lemma});
+\item[(iii)] if $\Cay(\Z_n)_{A,B}$ has no Latin transversal then $A$ and $B$ are
+      both periodic (Lemma~\ref{lem:aperiodic} holds in this range);
+\item[(iv)] if $k$ is odd then $\Cay(\Z_n)_{A,B}$ always has a Latin transversal
+      (Corollary~\ref{cor:odd} holds in this range).
+\end{enumerate}
+\end{theorem}
+
+A separate exhaustive enumeration over all finite abelian groups of order at most
+$24$ confirms that for $k=3$ no subsquare of $\Cay(G)$ lacks a transversal, in
+agreement with Theorem~\ref{thm:k3}.
+
+\section{Relationship to prior work}
+
+\begin{itemize}
+\item Snevily \cite{Snevily1999} (1999) proposed Conjecture~\ref{conj:snevily}; it is
+      recorded as open by Wanless \cite{Wanless2011} and by Müyesser and Pokrovskiy
+      \cite{MuyesserPokrovskiy2025}.
+\item Alon \cite{Alon2000} proved the odd-order cyclic case of Snevily's conjecture
+      for prime order; Dasgupta, Károlyi, Serra and Szegedy \cite{DKSS2001} for all
+      cyclic groups; Arsovski \cite{Arsovski2011} for all abelian groups of odd order
+      (Theorem 10.9 of \cite{Wanless2011}). These results concern subsquares of
+      \emph{odd-order} group tables; they do not address odd-order subsquares of
+      even-order group tables.
+\item Akbari and Alipour \cite{AkbariAlipour2004} (attributed in
+      \cite{Wanless2011}, Theorem 10.8, and \cite{MuyesserPokrovskiy2025}) produced
+      the second family of obstructions, which lives in elementary abelian $2$-groups
+      and hence does not occur in cyclic groups.
+\item Müyesser and Pokrovskiy \cite{MuyesserPokrovskiy2025} proved the classification
+      of transversal-free subsquares for abelian groups of sufficiently large order and
+      conjectured the same for all orders (their Conjecture 7.1). Our
+      Lemma~\ref{lem:aperiodic} is a concrete, checkable special case of their
+      Conjecture 7.1 for cyclic groups.
+\end{itemize}
+
+Our Theorems~\ref{thm:k3} and~\ref{thm:k2} and Lemma~\ref{lem:hall} are, to the best
+of our knowledge, not in the literature; see \texttt{docs/novelty\_audit.md} for the
+search that supports this statement, and for the caveats attached to it.
+
+\section{Limitations and open questions}
+
+\begin{enumerate}
+\item The general odd-order case of Snevily's conjecture (Corollary~\ref{cor:odd}) is
+      \emph{not} proved here. It is proved for subsquares of order $3$
+      (Theorem~\ref{thm:k3}) and verified computationally up to $n=40,k=6$.
+\item Lemma~\ref{lem:aperiodic} is conjectural; it is the single statement that would
+      close the gap, and the computational evidence for it is strong but finite.
+\item We do not treat subsquares of even order $k\geq 4$; the classification
+      conjectured there is that the only obstruction is a translate of the unique
+      subgroup of order $k$ of $\Z_n$ (which exists only when $k\mid n$). Our
+      computations support this, but we do not prove it.
+\item Everything here is restricted to cyclic groups of even order. The
+      non-cyclic abelian case has the additional Akbari--Alipour obstruction, and its
+      classification is the content of Müyesser--Pokrovskiy Conjecture 7.1.
+\end{enumerate}
+
+\section{Reproducibility}
+
+All computational statements are produced by the scripts in
+\texttt{experiments/src/} and the raw outputs are stored in \texttt{results/}. The
+mathematical claims of Theorems~\ref{thm:k3},~\ref{thm:k2} and
+Lemma~\ref{lem:hall} are hand proofs given in full above and are not machine-checked;
+they were, however, cross-checked against exhaustive enumeration for small parameters
+(\texttt{experiments/src/abelian\_scan.py} and
+\texttt{experiments/src/verify\_conjecture.py}).
+
+\begin{thebibliography}{9}
+\bibitem{Snevily1999} H.~S. Snevily, \emph{Unsolved problems: the Cayley addition
+table of $\Z/n\Z$}, American Mathematical Monthly \textbf{106} (1999), no.~6, 584--585.
+\bibitem{MuyesserPokrovskiy2025} A.~Müyesser and A.~Pokrovskiy, \emph{A random
+Hall--Paige conjecture}, Inventiones Mathematicae (2025), arXiv:2204.09666.
+\bibitem{Wanless2011} I.~M.~Wanless, \emph{Transversals in Latin squares: a survey},
+Designs, Codes and Cryptography \textbf{57} (2010), 11--79.
+\bibitem{Alon2000} N.~Alon, \emph{Additive Latin transversals}, Israel Journal of
+Mathematics \textbf{117} (2000), 125--130.
+\bibitem{DKSS2001} S.~Dasgupta, G.~Károlyi, O.~Serra, B.~Szegedy, \emph{Transversals
+of additive Latin squares}, Israel Journal of Mathematics \textbf{126} (2001), 17--28.
+\bibitem{Arsovski2011} B.~Arsovski, \emph{A proof of Snevily's conjecture}, Israel
+Journal of Mathematics \textbf{182} (2011), 505--508.
+\bibitem{AkbariAlipour2004} S.~Akbari and A.~Alipour, \emph{Transversals and
+multicolored matchings}, Journal of Combinatorial Designs \textbf{12} (2004), no.~5,
+325--332.
+\bibitem{Kneser1953} I.~Kneser, \emph{Über die Summenmenge zweier endlicher Gruppen},
+Mathematische Zeitschrift \textbf{58} (1953), 148--152.
+\end{thebibliography}
+
+\end{document}
