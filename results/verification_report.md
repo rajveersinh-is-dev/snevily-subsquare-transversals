@@ -35,13 +35,38 @@ Output: `results/verification_cyclic.txt`; machine-readable summary in
 stated range; pairs whose number would exceed `--max-pairs` are explicitly **skipped
 and reported as skipped** (not silently omitted).
 
+**Actual outcome (exit code 0, i.e. no violations):**
+
+```
+pairs examined: 13779371
+violations of Snevily's cyclic conjecture: 0
+violations of the t-invariance structural lemma: 0
+violations of the periodicity criterion: 0
+```
+
+**Verified range** (all cells outside it were skipped and are listed as skipped in the
+log):
+
+| $k$ | verified for |
+|---|---|
+| $1,2$ | every even $n\le 40$ |
+| $3$ | every even $n\le 38$ |
+| $4$ | every even $n\le 16$ |
+| $5,6$ | every even $n\le 12$ |
+
+The ceiling is imposed by the $O(\binom nk^2)$ cost of the exhaustive enumeration:
+the single cell $n=40,k=6$ would require $1.47\times10^{13}$ pairs, i.e. roughly
+$10^6$ core-hours with the committed script. An earlier draft of the manuscript
+claimed the range "even $n\le40$, all $k\le6$"; that claim was **infeasible** and has
+been corrected (see `docs/adversarial_reviews.md`, objection R3.6).
+
 What it establishes: for the enumerated instances, (a) Snevily's cyclic conjecture
 holds, (b) every transversal-free subsquare is invariant under the involution $n/2$,
 (c) every transversal-free subsquare has periodic row and column sets, (d) odd $k$
 never yields a transversal-free subsquare.
 
-What it does **not** establish: anything about $n>40$ or $k>6$; the conjecture is
-open in general.
+What it does **not** establish: anything about $n$ or $k$ outside the table above; the
+conjecture is open in general.
 
 ### 3.2 Abelian-group verification
 
@@ -65,7 +90,33 @@ Findings:
   involutions $\Rightarrow 7\cdot144=1008$).
 * $k=1$: none (a single cell is trivially a transversal).
 
-### 3.3 Refuted hypotheses
+### 3.3 The order-4 case in abelian groups (refinement of the conjecture)
+
+```
+python experiments/src/abelian_k4_check.py --maxorder 10
+```
+
+Prediction: a $4\times4$ subsquare of $\mathrm{Cay}(G)$ has no transversal **iff** its
+row and column sets are translates of a common **cyclic** order-$4$ subgroup. (A
+non-cyclic order-$4$ subgroup, $\mathbb{Z}_2\times\mathbb{Z}_2$, must *not* be an
+obstruction, because the Cayley table of $\mathbb{Z}_2\times\mathbb{Z}_2$ does have a
+transversal by the Hall--Paige condition.)
+
+Result: exactly **13** transversal-free $4\times4$ subsquares over all abelian groups
+of order $\le 10$, and **all** of them are explained by the cyclic order-$4$ coset
+obstruction:
+
+| group | count | explanation |
+|---|---:|---|
+| $\mathbb{Z}_4$ | 1 | the whole table (one cyclic order-$4$ subgroup, one coset pair) |
+| $\mathbb{Z}_8$ | 4 | 2 cosets of the unique cyclic order-$4$ subgroup |
+| $\mathbb{Z}_2\times\mathbb{Z}_4$ | 8 | two cyclic order-$4$ subgroups, 2 cosets each: $2\cdot4=8$ |
+| $\mathbb{Z}_2\times\mathbb{Z}_2$, $\mathbb{Z}_2^3$ | 0 | no cyclic order-$4$ subgroup; the non-cyclic ones are not obstructions |
+
+This is a genuine refinement of the conjectural obstruction in the non-cyclic setting
+and supports the "periodicity" description of the obstruction.
+
+### 3.4 Refuted hypotheses
 
 | Hypothesis | Script | Outcome |
 |---|---|---|

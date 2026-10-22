@@ -29,6 +29,32 @@ from typing import Sequence
 # --------------------------------------------------------------- utilities
 
 
+def has_transversal_abelian(A, B, factors) -> bool:
+    """Same, for an abelian group given in invariant factors (elements are tuples)."""
+    k = len(A)
+    sym = [[tuple((a[i] + b[i]) % factors[i] for i in range(len(factors)))
+            for b in B] for a in A]
+
+    def dfs(i, used_cols, used_syms):
+        if i == k:
+            return True
+        for j in range(k):
+            if j in used_cols:
+                continue
+            s = sym[i][j]
+            if s in used_syms:
+                continue
+            used_cols.add(j)
+            used_syms.add(s)
+            if dfs(i + 1, used_cols, used_syms):
+                return True
+            used_cols.discard(j)
+            used_syms.discard(s)
+        return False
+
+    return dfs(0, set(), set())
+
+
 def has_transversal(A: Sequence[int], B: Sequence[int], n: int) -> bool:
     k = len(A)
     sym = [[(a + b) % n for b in B] for a in A]
@@ -134,24 +160,35 @@ def part2_reverify(nlist, kmax=6):
     print("  A x B has a transversal iff (A+s) x (B+t) does, so both row and")
     print("  column sets may be normalised to contain 0: cost drops by |A||B|.")
     bad = []
+    unexplained = []
     for n in nlist:
         for k in range(1, kmax + 1):
             if k > n:
                 continue
             A0 = [c for c in itertools.combinations(range(n), k) if 0 in c]
-            t = n // 2
+            if len(A0) ** 2 > 20_000_000:
+                print(f"  Z_{n:2d} k={k}: SKIPPED (would need {len(A0)**2:.2e} "
+                      f"normalised pairs)", flush=True)
+                continue
             cnt = 0
+            fails = 0
             for A in A0:
                 for B in A0:
                     cnt += 1
                     if not has_transversal(A, B, n):
+                        fails += 1
                         bad.append((n, k, A, B))
-            print(f"  Z_{n:2d} k={k}: {cnt} normalised pairs -> "
-                  f"{'OK' if not bad else 'FAILURE'}", flush=True)
-    print(f"  counterexamples to Snevily's cyclic conjecture found: {len(bad)}")
-    for rec in bad[:10]:
+                        if not is_coset_pair(frozenset(A), frozenset(B), n):
+                            unexplained.append((n, k, A, B))
+            status = "OK" if not unexplained else "FAILURE"
+            print(f"  Z_{n:2d} k={k}: {cnt} normalised pairs, {fails} "
+                  f"transversal-free, all explained by the even-coset obstruction: "
+                  f"{status}", flush=True)
+    print(f"  transversal-free pairs found: {len(bad)};")
+    print(f"  UNEXPLAINED by the even-order-coset obstruction: {len(unexplained)}")
+    for rec in unexplained[:10]:
         print(f"     {rec}")
-    return bad
+    return unexplained
 
 
 # ------------------------------------------- (3) Akbari-Alipour / L5 no-go
@@ -174,7 +211,7 @@ def part3_akbari_akipour_nogo():
                     continue
                 A = [g for g in G if g not in (a1, a2)]
                 B = [g for g in G if g not in (b1, b2)]
-                if not has_transversal(A, B, 2 ** m):
+                if not has_transversal_abelian(A, B, (2,) * m):
                     cnt_fail += 1
                     aper = not is_periodic_2(A, m)
                     if aper:

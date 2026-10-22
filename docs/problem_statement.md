@@ -52,8 +52,8 @@ leaves $n < n_0$ untouched with an ineffective $n_0$.
 | T1 | Every $3\times3$ subsquare of $\mathrm{Cay}(G)$, $G$ any finite abelian group, has a Latin transversal | **Proved** (hand proof) |
 | T2 | A $2\times2$ subsquare of $\mathrm{Cay}(G)$ has no transversal iff its row set and column set are translates of the same order-$2$ subgroup | **Proved** (hand proof) |
 | L3 | For $A,B\subseteq\mathbb{Z}_n$, $X'\subseteq A$, $|X'| = s$, and any $s-1$ forbidden symbols, the cells of $A\times B$ with symbol outside the forbidden set contain a matching saturating $X'$ | **Proved** (from Kneser) |
-| T4 | Snevily's cyclic conjecture holds for all even $n \le 40$, all $k \le 6$; every transversal-free subsquare in that range has periodic row and column sets | **Machine-verified** |
-| L5 | If $\mathrm{Cay}(\mathbb{Z}_n)_{A,B}$ has no transversal then $A$ and $B$ are periodic | **Open** — the single missing statement; it would settle (O) |
+| T4 | Snevily's cyclic conjecture holds for all even n <= 40 with k <= 2; all even n <= 38 with k = 3; all even n <= 16 with k = 4; all even n <= 12 with k in {5,6} (13,779,371 pairs examined); every transversal-free subsquare in that range is invariant under the involution $n/2$ | **Machine-verified** |
+| L5 | *Involution criterion*: if $\mathrm{Cay}(\mathbb{Z}_n)_{A,B}$ has no transversal then $A+t=A$ and $B+t=B$ with $t=n/2$ (equivalently: $A$ and $B$ are unions of cosets of the order-$2$ subgroup) | **Open** — the single missing statement; it would settle (O) |
 
 See `results/theorem_status.md` for the authoritative status table and
 `docs/proof_ledger.md` for the status of every lemma used.

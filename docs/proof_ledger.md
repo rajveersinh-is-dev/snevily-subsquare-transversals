@@ -12,14 +12,14 @@ here), *Conditional theorem*, *Conjecture*, *Heuristic*, *Computational evidence
 | T1 | Every $3\times3$ subsquare of $\mathrm{Cay}(G)$ ($G$ any finite abelian group) has a Latin transversal | **Proved theorem** (new contribution; hand proof, cross-checked by exhaustive computation) | `paper/main.tex` Thm 3.1 |
 | T2 | A $2\times2$ subsquare of $\mathrm{Cay}(G)$ has no transversal iff row set and column set are translates of the same order-$2$ subgroup | **Proved theorem** (new contribution) | `paper/main.tex` Thm 3.2 |
 | L3 | For $A,B\subseteq\mathbb{Z}_n$, $X'\subseteq A$ with $\lvert X'\rvert=s$, and any set $F$ of $s-1$ symbols, the cells of $A\times B$ whose symbol lies outside $F$ contain a matching saturating $X'$ | **Proved theorem** (new contribution; consequence of Kneser) | `paper/main.tex` Lem 3.3 |
-| C1 | Equivalent reformulation of Snevily's cyclic conjecture: no transversal $\Rightarrow$ $A$ and $B$ periodic | **Proved theorem** (equivalence; uses Hall's sum criterion for the converse direction) | `paper/main.tex` §5.1 |
-| C2 | If C1 holds, every odd-order subsquare of $\mathrm{Cay}(\mathbb{Z}_n)$, $n$ even, has a transversal | **Proved theorem** (conditional corollary) | `paper/main.tex` Cor 5.2 |
+| C1 | A **weaker** reformulation of Snevily's cyclic conjecture: no transversal $\Rightarrow$ $A$ (and $B$) is a union of cosets of an **even-order** subgroup of $\mathbb{Z}_n$; this suffices for the odd-order case | **Proved theorem** (reformulation; uses that a union of cosets of $H$ has size divisible by $\lvert H\rvert$) | `paper/main.tex` §5.1 |
+| C2 | Under C1, every odd-order subsquare of $\mathrm{Cay}(\mathbb{Z}_n)$, $n$ even, has a transversal | **Proved theorem** (conditional corollary) | `paper/main.tex` Cor 5.3 |
 | T4(i) | Snevily's cyclic conjecture holds for all even $n\le 40$, all $k\le 6$ | **Computational evidence** (exhaustive; script + raw output committed) | `paper/main.tex` Thm 4.1(i) |
 | T4(ii) | If $\mathrm{Cay}(\mathbb{Z}_n)_{A,B}$ has no transversal ($n\le40$, $k\le6$) then $A+t=A$, $B+t=B$ with $t=n/2$ | **Computational evidence** | Thm 4.1(ii) |
 | T4(iii) | Same range: $A$ and $B$ are periodic | **Computational evidence** | Thm 4.1(iv) |
 | T4(iv) | Same range: odd $k$ always admits a transversal | **Computational evidence** | Thm 4.1(v) |
 | T5 | For all finite abelian groups of order $\le 24$ and $k=3$, every subsquare has a transversal | **Computational evidence** | `results/verification_report.md` |
-| L5 | "If $A$ is aperiodic then $\mathrm{Cay}(\mathbb{Z}_n)_{A,B}$ has a transversal" | **Conjecture** (open; the identified missing lemma) | `paper/main.tex` Lem 5.1 |
+| L5 | "No transversal $\Rightarrow$ $A$ (and $B$) is a union of cosets of an **even-order** subgroup of $\mathbb{Z}_n$" | **Conjecture** (open; the identified missing lemma; strictly weaker than Snevily's conjecture and sufficient for the odd-order case) | `paper/main.tex` Lem 5.1 |
 
 ## Established facts used (with hypotheses checked)
 

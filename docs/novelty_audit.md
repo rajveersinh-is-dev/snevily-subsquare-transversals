@@ -12,9 +12,9 @@ the language is deliberately weaker than "nobody has ever proved this".
 |---|---|---|---|
 | T1 | Every $3\times3$ subsquare of the Cayley addition table of a finite abelian group has a Latin transversal | (a) Wanless's survey §10 (read in full) lists the known results on subsquares of group tables: Arsovski (odd-order ambient groups), Gao–Wang (small order relative to the smallest prime divisor), Fanaï ("rows sufficiently close together"), Akbari–Alipour (the 2-group exception). No $3\times3$ statement for even-order ambient groups appears. (b) Müyesser–Pokrovskiy (2025) §1.1.1 states: *"as far as the authors are aware, no partial progress has been reported on the second case of the conjecture"* (the even case). (c) Direct web searches for "Snevily" + small subsquare / $3\times3$ / "odd order subsquare transversal" returned no such theorem. | The result is elementary enough that it could plausibly have been observed without being published, or could appear in a paper not surfaced by these searches. It is a *small* case of a classical conjecture, so it is more likely to be "known but unremarked" than "deep". |
 | T2 | $2\times2$ classification: no transversal iff translates of a common order-$2$ subgroup | Same surveys; the $2\times2$ case does not appear as a stated theorem. Note that the *content* is largely forced by Marshall Hall's sum criterion (for $H$ of order $2$, the sum of its elements is the involution $\neq0$), so an expert would immediately see it; the contribution is the explicit statement and proof. | Low risk of being wrong; moderate risk of being "known". |
-| L3 | Hall-type robustness lemma for subsquares of cyclic group tables | Not found in the surveyed literature. It is a direct corollary of Kneser/Cauchy–Davenport and is the kind of statement that is used implicitly in papers on transversals in cyclic group tables without being stated. | Likely "known or folklore"; still a useful, citable formulation. |
+| L3 | Hall-type hypothesis check for subsquares of cyclic group tables | **Not claimed as new.** It is an immediate consequence of Cauchy–Davenport (three lines), it is used in no proof in the manuscript, and it is only the hypothesis-verification step for the standard rainbow-matching criterion. An earlier draft claimed it was "to our knowledge, new"; that claim was withdrawn after the senior-editor review. | Effectively known/folklore; presented as a remark, not a contribution. |
 | T4 | Machine-verified range of Snevily's cyclic conjecture (even $n\le40$, $k\le6$) and the periodicity criterion | Computations are new by construction; the *range* is not a literature claim and is not competitive with Müyesser–Pokrovskiy's asymptotic theorem, which is far stronger for large $n$. Its value is as evidence for the aperiodicity lemma. | None (self-produced). |
-| L5 | "Aperiodic $\Rightarrow$ transversal" as the sharp missing lemma | Novel as a *formulation*: it is a concrete special case of Müyesser–Pokrovskiy's Conjecture 7.1 restricted to cyclic groups, phrased so that it immediately yields the odd-order case. | The formulation is ours; the content is conjectural and is a well-posed instance of known open work. |
+| L5 | The **involution criterion** as the sharp missing lemma | **Not claimed as new.** It is implied by the published Conjecture 7.1 of Müyesser–Pokrovskiy (2025) and is a concrete special case of it for cyclic groups. Its value here is that it is (a) stated in a form that delivers the odd-order case, and (b) located precisely in the bounded-size regime that the published theorem leaves open. | The content is conjectural and is a well-posed instance of known open work; the framing is the contribution, not the statement. |
 
 ## 2. Closest prior results, and the exact difference
 
@@ -27,6 +27,8 @@ the language is deliberately weaker than "nobody has ever proved this".
 | Akbari–Alipour (2004) | the second obstruction family, in $(\mathbb{Z}_2)^k$ | cyclic groups | our cyclic setting has only the even-subgroup obstruction |
 | Müyesser–Pokrovskiy (2025) Thm 1.4 | full classification for abelian groups of order $\ge n_0$ (ineffective $n_0$) | small orders | L5 targets precisely the small-order regime |
 | Marshall Hall Jr. (1952) | diagonal with prescribed symbols in the **full** Cayley table | subsquares; prescribed symbols in subsquares | L3 is a subsquare analogue of a Hall-type condition (different: matching vs. prescribed symbols) |
+| **Fanaï (2010)** | a transversal exists in any square submatrix of the addition table of $\mathbb{Z}_n$ (**arbitrary** $n$) when the selected rows lie "sufficiently close together" relative to $n$ | arbitrary row sets; the order-$3$ case for arbitrary $A,B$ | This is the closest prior art in the project's territory; it was **missed in the first draft** and is now cited and differentiated. A metric ("closeness") hypothesis is not the same as the parity/periodicity description used here. |
+| Gao–Wang (2004) | subsquares of order $<\sqrt p$ in abelian groups ($p$ = smallest prime divisor of $\lvert G\rvert$) | subsquares of order $\ge\sqrt p$ in even-order groups | different regime; the order-$3$ case lies inside their range for many groups |
 | Kézdy–Snevily (2002) / Grüttmüller (2003) | completing partial transversals in $\mathrm{Cay}(\mathbb{Z}_n)$, odd $n$ | even $n$; subsquares | complementary problem |
 
 ## 3. Searches performed (22 Oct 2026)
@@ -58,13 +60,16 @@ Listed so that a reader does not mistake them for prior art:
 
 ## 5. Honest statement of the novelty position
 
-> The literature search did not identify a prior proof of the $3\times3$ and $2\times2$
-> statements made here, nor of the Hall-type lemma. The $3\times3$ result is an
-> elementary special case of a classical open conjecture; the $2\times2$ result is a
-> direct formalisation of what Marshall Hall's sum criterion already forces; the
-> Hall-type lemma is a standard consequence of Kneser's theorem. The genuinely
-> non-routine content of this project is the **structural conclusion** — that the
-> obstruction in the cyclic even-order case is exactly *periodicity*, together with the
-> reduction of the open problem to the single aperiodicity lemma (L5) — and the
-> accompanying exhaustive verification. The authors of this project do not claim
-> priority over any unrecorded observation of the same small cases.
+> The literature search did not identify a prior proof of the $3\times3$ statement made
+> here. The $2\times2$ result is the classical description of intercalates in abelian
+> group tables (Wanless's survey treats intercalates), and the Hall-type lemma (L3) is
+> a three-line consequence of Cauchy–Davenport; **no novelty is claimed for either**,
+> and the manuscript says so. The $3\times3$ result is an elementary special case of a
+> classical open conjecture; the search that failed to find it is not exhaustive, so
+> **no priority is claimed** either. The genuinely non-routine content of this project
+> is the **structural conclusion** — that in the bounded-size residual regime the
+> obstruction in the cyclic even-order case is exactly *invariance under the
+> involution* — together with the reduction of the remaining gap to the single
+> involution criterion (L5) and the accompanying exhaustive verification. Müyesser and
+> Pokrovskiy's Conjecture 7.1 already implies L5; the point of stating L5 is to isolate
+> exactly what would have to be proved in the regime their threshold leaves open.

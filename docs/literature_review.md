@@ -46,14 +46,52 @@ write-ups of this problem.
   bibliography.)
 * Müyesser–Pokrovskiy, *A random Hall–Paige conjecture*, **Invent. Math.** (2025),
   arXiv:2204.09666: Conjecture 1.3 restates Snevily's conjecture; **Theorem 1.4**
-  proves the classification for abelian groups of order $n \ge n_0$; **Conjecture 7.1**
-  conjectures the same for all $n$. The paper states: *"no partial progress has been
-  reported on the second case of the conjecture"* (i.e. on the even case) as of their
-  writing.
+  proves the classification for abelian groups with $|A|=|B|=n\ge n_0$; **Theorem 1.5**
+  is stated for *arbitrary finite groups*; **Conjecture 7.1** conjectures the same for
+  all $n$. The paper states: *"no partial progress has been reported on the second
+  case of the conjecture"* (i.e. on the even case) as of their writing.
+
+  > **Correction of an earlier statement in this file (and in the manuscript).**
+  > The threshold $n_0$ is on the **subsquare size** $n=|A|=|B|$, *not* on the order
+  > of the ambient group. Consequently the even-order case is already settled for
+  > every subsquare of size $n\ge n_0$ (in groups of arbitrary order, by Theorem 1.5),
+  > and the residual open regime is a **bounded range of subsquare sizes**. This
+  > project works in that residual regime. An earlier draft of the manuscript
+  > described the gap as "odd-order subsquares of even-order groups, untouched by the
+  > literature", which overstated the size of the untouched class; see
+  > `docs/adversarial_reviews.md`, objection R3.2.
 * No paper was found that treats subsquares of small order in the even case. The
   literature treats the even case only in the abstract "sufficiently large $n$" form.
   ⚠️ This is a negative literature statement based on the searches recorded in
   `docs/novelty_audit.md`, not an exhaustive classification of all literature.
+
+### 1.3b Adjacent work that must be differentiated
+
+These were added after the senior-editor review flagged them as omissions.
+
+* **Fanaï (2009/2010)** — "Existence of partial transversals", *Linear Algebra Appl.*
+  **432** (2010), 2608–2614 (bibliographic details as reported in Wanless's
+  bibliography; ⚠️ not independently verified). Per Wanless's survey, p. 28:
+  *"Fanaï showed that there is a transversal in any square submatrix of the addition
+  table of $\mathbb{Z}_n$ (for arbitrary $n$), provided the rows selected to form the
+  submatrix are sufficiently close together relative to $n$."* **This is the closest
+  prior art to the present project's setting** (a metric condition on the row set,
+  for even $n$, for arbitrary $n$), and it is not subsumed by the results here.
+* **Gao–Wang (2004)**, *Additive Latin transversals and group rings*, *Israel J. Math.*
+  **140** (2004), 375–380: Snevily's conjecture for subsquares of order $<\sqrt p$,
+  where $p$ is the smallest prime divisor of $|G|$. (Verified: cited in Wanless's
+  survey §10 and in Feng–Sun–Xiang's introduction.)
+* **van Rees (1990)**, *Subsquares and transversals in Latin squares*, *Ars Combin.*
+  **29B** (1990), 193–204 ⚠️ (cited from a reviewer report; not independently
+  verified): the paper on subsquares and transversals in general Latin squares.
+* **Cavenagh–Wanless (2010)**, *Discrete Appl. Math.* **158** (2010), 136–146 ⚠️
+  (cited from a reviewer report): the closest competing work on transversal-free
+  squares.
+* **Kuhl–McGinn–Schroeder (2021)**, *Completing partial transversals of Cayley tables
+  of abelian groups*, *Electron. J. Combin.* **28**(3) (2021), P3.60: settles
+  Grüttmüller's conjecture for $k=2,3$ in Cayley tables of abelian groups of **odd**
+  order — an adjacent (not competing) problem, and a model of how small-$k$ results
+  in this area are actually written up.
 
 ### 1.4 The second family of obstructions — Akbari–Alipour (2004)
 

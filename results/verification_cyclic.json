@@ -1,0 +1,398 @@
+{
+  "report": [
+    {
+      "n": 2,
+      "k": 1,
+      "pairs": 4,
+      "no_transversal": 0
+    },
+    {
+      "n": 2,
+      "k": 2,
+      "pairs": 1,
+      "no_transversal": 1
+    },
+    {
+      "n": 4,
+      "k": 1,
+      "pairs": 16,
+      "no_transversal": 0
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "pairs": 36,
+      "no_transversal": 4
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "pairs": 16,
+      "no_transversal": 0
+    },
+    {
+      "n": 4,
+      "k": 4,
+      "pairs": 1,
+      "no_transversal": 1
+    },
+    {
+      "n": 6,
+      "k": 1,
+      "pairs": 36,
+      "no_transversal": 0
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "pairs": 225,
+      "no_transversal": 9
+    },
+    {
+      "n": 6,
+      "k": 3,
+      "pairs": 400,
+      "no_transversal": 0
+    },
+    {
+      "n": 6,
+      "k": 4,
+      "pairs": 225,
+      "no_transversal": 0
+    },
+    {
+      "n": 6,
+      "k": 5,
+      "pairs": 36,
+      "no_transversal": 0
+    },
+    {
+      "n": 6,
+      "k": 6,
+      "pairs": 1,
+      "no_transversal": 1
+    },
+    {
+      "n": 8,
+      "k": 1,
+      "pairs": 64,
+      "no_transversal": 0
+    },
+    {
+      "n": 8,
+      "k": 2,
+      "pairs": 784,
+      "no_transversal": 16
+    },
+    {
+      "n": 8,
+      "k": 3,
+      "pairs": 3136,
+      "no_transversal": 0
+    },
+    {
+      "n": 8,
+      "k": 4,
+      "pairs": 4900,
+      "no_transversal": 4
+    },
+    {
+      "n": 8,
+      "k": 5,
+      "pairs": 3136,
+      "no_transversal": 0
+    },
+    {
+      "n": 8,
+      "k": 6,
+      "pairs": 784,
+      "no_transversal": 0
+    },
+    {
+      "n": 10,
+      "k": 1,
+      "pairs": 100,
+      "no_transversal": 0
+    },
+    {
+      "n": 10,
+      "k": 2,
+      "pairs": 2025,
+      "no_transversal": 25
+    },
+    {
+      "n": 10,
+      "k": 3,
+      "pairs": 14400,
+      "no_transversal": 0
+    },
+    {
+      "n": 10,
+      "k": 4,
+      "pairs": 44100,
+      "no_transversal": 0
+    },
+    {
+      "n": 10,
+      "k": 5,
+      "pairs": 63504,
+      "no_transversal": 0
+    },
+    {
+      "n": 10,
+      "k": 6,
+      "pairs": 44100,
+      "no_transversal": 0
+    },
+    {
+      "n": 12,
+      "k": 1,
+      "pairs": 144,
+      "no_transversal": 0
+    },
+    {
+      "n": 12,
+      "k": 2,
+      "pairs": 4356,
+      "no_transversal": 36
+    },
+    {
+      "n": 12,
+      "k": 3,
+      "pairs": 48400,
+      "no_transversal": 0
+    },
+    {
+      "n": 12,
+      "k": 4,
+      "pairs": 245025,
+      "no_transversal": 9
+    },
+    {
+      "n": 12,
+      "k": 5,
+      "pairs": 627264,
+      "no_transversal": 0
+    },
+    {
+      "n": 12,
+      "k": 6,
+      "pairs": 853776,
+      "no_transversal": 4
+    },
+    {
+      "n": 14,
+      "k": 1,
+      "pairs": 196,
+      "no_transversal": 0
+    },
+    {
+      "n": 14,
+      "k": 2,
+      "pairs": 8281,
+      "no_transversal": 49
+    },
+    {
+      "n": 14,
+      "k": 3,
+      "pairs": 132496,
+      "no_transversal": 0
+    },
+    {
+      "n": 14,
+      "k": 4,
+      "pairs": 1002001,
+      "no_transversal": 0
+    },
+    {
+      "n": 16,
+      "k": 1,
+      "pairs": 256,
+      "no_transversal": 0
+    },
+    {
+      "n": 16,
+      "k": 2,
+      "pairs": 14400,
+      "no_transversal": 64
+    },
+    {
+      "n": 16,
+      "k": 3,
+      "pairs": 313600,
+      "no_transversal": 0
+    },
+    {
+      "n": 16,
+      "k": 4,
+      "pairs": 3312400,
+      "no_transversal": 16
+    },
+    {
+      "n": 18,
+      "k": 1,
+      "pairs": 324,
+      "no_transversal": 0
+    },
+    {
+      "n": 18,
+      "k": 2,
+      "pairs": 23409,
+      "no_transversal": 81
+    },
+    {
+      "n": 18,
+      "k": 3,
+      "pairs": 665856,
+      "no_transversal": 0
+    },
+    {
+      "n": 20,
+      "k": 1,
+      "pairs": 400,
+      "no_transversal": 0
+    },
+    {
+      "n": 20,
+      "k": 2,
+      "pairs": 36100,
+      "no_transversal": 100
+    },
+    {
+      "n": 20,
+      "k": 3,
+      "pairs": 1299600,
+      "no_transversal": 0
+    },
+    {
+      "n": 22,
+      "k": 1,
+      "pairs": 484,
+      "no_transversal": 0
+    },
+    {
+      "n": 22,
+      "k": 2,
+      "pairs": 53361,
+      "no_transversal": 121
+    },
+    {
+      "n": 22,
+      "k": 3,
+      "pairs": 2371600,
+      "no_transversal": 0
+    },
+    {
+      "n": 24,
+      "k": 1,
+      "pairs": 576,
+      "no_transversal": 0
+    },
+    {
+      "n": 24,
+      "k": 2,
+      "pairs": 76176,
+      "no_transversal": 144
+    },
+    {
+      "n": 26,
+      "k": 1,
+      "pairs": 676,
+      "no_transversal": 0
+    },
+    {
+      "n": 26,
+      "k": 2,
+      "pairs": 105625,
+      "no_transversal": 169
+    },
+    {
+      "n": 28,
+      "k": 1,
+      "pairs": 784,
+      "no_transversal": 0
+    },
+    {
+      "n": 28,
+      "k": 2,
+      "pairs": 142884,
+      "no_transversal": 196
+    },
+    {
+      "n": 30,
+      "k": 1,
+      "pairs": 900,
+      "no_transversal": 0
+    },
+    {
+      "n": 30,
+      "k": 2,
+      "pairs": 189225,
+      "no_transversal": 225
+    },
+    {
+      "n": 32,
+      "k": 1,
+      "pairs": 1024,
+      "no_transversal": 0
+    },
+    {
+      "n": 32,
+      "k": 2,
+      "pairs": 246016,
+      "no_transversal": 256
+    },
+    {
+      "n": 34,
+      "k": 1,
+      "pairs": 1156,
+      "no_transversal": 0
+    },
+    {
+      "n": 34,
+      "k": 2,
+      "pairs": 314721,
+      "no_transversal": 289
+    },
+    {
+      "n": 36,
+      "k": 1,
+      "pairs": 1296,
+      "no_transversal": 0
+    },
+    {
+      "n": 36,
+      "k": 2,
+      "pairs": 396900,
+      "no_transversal": 324
+    },
+    {
+      "n": 38,
+      "k": 1,
+      "pairs": 1444,
+      "no_transversal": 0
+    },
+    {
+      "n": 38,
+      "k": 2,
+      "pairs": 494209,
+      "no_transversal": 361
+    },
+    {
+      "n": 40,
+      "k": 1,
+      "pairs": 1600,
+      "no_transversal": 0
+    },
+    {
+      "n": 40,
+      "k": 2,
+      "pairs": 608400,
+      "no_transversal": 400
+    }
+  ],
+  "conjecture_violations": [],
+  "lemma_violations": [],
+  "periodicity_violations": [],
+  "pairs_examined": 13779371
+}

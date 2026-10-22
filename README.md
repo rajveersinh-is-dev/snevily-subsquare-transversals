@@ -31,15 +31,21 @@ Conjecture 7.1 asks for the same statement at all orders.
 | **T1** | Every $3\times3$ subsquare of the Cayley addition table of **any** finite abelian group contains a Latin transversal | **Proved** (hand proof) |
 | **T2** | A $2\times2$ subsquare of $\mathrm{Cay}(G)$ has no transversal **iff** its row set and column set are translates of the same order-$2$ subgroup | **Proved** (hand proof) |
 | **L3** | *Hall-type robustness*: for $A,B\subseteq\mathbb{Z}_n$, $X'\subseteq A$ with $\lvert X'\rvert=s$, and any $s-1$ forbidden symbols, the cells of $A\times B$ with symbol outside the forbidden set contain a matching saturating $X'$ | **Proved** (from Kneser) |
-| **T4** | Snevily's cyclic conjecture holds for **all** even $n\le 40$ and all $k\le 6$; every transversal-free subsquare in that range has **periodic** row and column sets | **Machine-verified** |
-| **L5** | *Aperiodicity $\Rightarrow$ transversal*: if $A$ is not a union of cosets of a nontrivial subgroup of $\mathbb{Z}_n$, then $A\times B$ has a transversal | **OPEN** — the single missing statement |
+| **T4** | Snevily's cyclic conjecture holds for all even n <= 40 with k <= 2; all even n <= 38 with k = 3; all even n <= 16 with k = 4; all even n <= 12 with k in {5,6} (13,779,371 pairs examined); every transversal-free subsquare in that range is invariant under the involution $n/2$ and has **periodic** row and column sets | **Machine-verified** |
+| **L5** | *The involution criterion*: if $\mathrm{Cay}(\mathbb{Z}_n)_{A,B}$ has no transversal then $A+t=A$ and $B+t=B$ with $t=n/2$ | **OPEN** — the single missing statement (a special case of the published Conjecture 7.1 of Muesser-Pokrovskiy) |
 
 **Why L5 matters.** The obstruction in Snevily's conjecture has *even* order (a
-translate of an even-order subgroup). A set of odd cardinality can never be periodic
-(unions of cosets of a subgroup of order $\ge 2$ have cardinality divisible by that
-order). Hence **L5 would prove that every odd-order subsquare of $\mathrm{Cay}(\mathbb{Z}_n)$
-has a transversal** — a whole class of cases of a classical open conjecture that the
-literature does not treat. T1 and T4 are partial confirmations of this picture.
+translate of an even-order subgroup). A set of odd cardinality can never be a union
+of cosets of an even-order subgroup (such a union has cardinality divisible by the
+even number $|H|$). Hence **L5 would prove that every odd-order subsquare of
+$\mathrm{Cay}(\mathbb{Z}_n)$ has a transversal** — a whole class of cases of a
+classical open conjecture that the literature does not treat. T1 and T4 are partial
+confirmations of this picture.
+
+*Note:* an odd-cardinality set *can* be a union of cosets of an **odd**-order
+subgroup (e.g. $\{0,2,4\}\subset\mathbb{Z}_6$ is a coset of the order-$3$ subgroup);
+what is excluded is only *even*-order periodicity. This distinction was corrected
+during the review phase — see `docs/adversarial_reviews.md`.
 
 ## Repository layout
 

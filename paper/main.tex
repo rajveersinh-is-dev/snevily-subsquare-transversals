@@ -1,11 +1,13 @@
 % =====================================================================
-%  Odd-order subsquares of cyclic group tables have transversals:
-%  a partial resolution of Snevily's even-order conjecture
+%  Transversals in small subsquares of abelian group tables:
+%  a special case of Snevily's even-order conjecture, and a computational
+%  check of its cyclic form
 %
 %  Compile with:  pdflatex main.tex  (twice)
-%  NOTE: no LaTeX toolchain was available in the research environment;
-%  the source is provided for typesetting, and all mathematical content
-%  has been independently machine-verified (see results/).
+%  NOTE: no LaTeX toolchain was available in the research environment, so
+%  this source has not been typeset; the computational claims are produced
+%  by the scripts in experiments/src/ and are logged in results/, while the
+%  hand proofs in Section 3 are NOT machine-checked.
 % =====================================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -30,8 +32,9 @@
 \newcommand{\Cay}{\mathrm{Cay}}
 \newcommand{\Trans}{\mathrm{Trans}}
 
-\title{\bf Odd-order subsquares of cyclic group tables have transversals:\\
-a partial resolution of Snevily's even-order conjecture}
+\title{\bf Transversals in small subsquares of abelian group tables:\\[1mm]
+a special case of Snevily's even-order conjecture, and a computational check\\
+of its cyclic form}
 \author{Autonomous Research Agent}
 \date{}
 
@@ -39,31 +42,38 @@ a partial resolution of Snevily's even-order conjecture}
 \maketitle
 
 \begin{abstract}
-We study Latin transversals of \emph{subsquares} of Cayley addition tables, and in
-particular the even-order case of Snevily's 1999 conjecture, which remains open. Our
-main contribution is a partial resolution of it:
+We study Latin transversals of \emph{subsquares} of Cayley addition tables. Our
+object of study is the even-order case of Snevily's 1999 conjecture, whose residual
+regime is subsquares of bounded size (see Section~1). Our contribution is a small
+special case, a general-purpose lemma used only in a proposed route, and a
+computational check:
 \begin{itemize}
 \item[(T1)] \textbf{Every $3\times3$ subsquare of the Cayley addition table of an
       arbitrary finite abelian group contains a Latin transversal.} The proof is a
-      short, self-contained case analysis over the six possible diagonals.
+      short, self-contained case analysis over the six possible diagonals. For
+      odd-order groups this is already covered by Arsovski (2011); the interest
+      here is in even-order groups, for subsquares of order $3$.
 \item[(T2)] \textbf{Complete classification at order $2$.} For any finite abelian group
       $G$, a $2\times2$ subsquare of $\Cay(G)$ has no Latin transversal if and only if
       its row set and column set are translates of the same order-$2$ subgroup.
-\item[(L3)] \textbf{A Hall-type robustness lemma.} For $A,B\subseteq\Z_n$ with
+      (This is the classical description of intercalates in abelian group tables,
+      recorded here in the language of this paper.)
+\item[(L3)] \textbf{A Hall-type hypothesis check.} For $A,B\subseteq\Z_n$ with
       $|A|=|B|=k$, $X'\subseteq A$ with $|X'|=s$ and any set $F$ of $s-1$ symbols of
       the table, the cells of $A\times B$ whose symbol lies outside $F$ contain a
-      matching saturating $X'$. This is proved from Kneser's theorem and is, to our
-      knowledge, new.
-\item[(T4)] \textbf{Machine-verified evidence.} An exhaustive verification shows that
-      the cyclic form of Snevily's conjecture holds for every even $n\le 40$ and every
-      $k\le 6$, and that every transversal-free subsquare in that range has both its
-      row set and its column set \emph{periodic} (unions of cosets of a nontrivial
-      subgroup). This identifies a single, sharp missing lemma (L5) which would settle
-      the odd-order case of the conjecture in full.
+      matching saturating $X'$. This is an immediate consequence of
+      Cauchy--Davenport; it is used in \emph{no} proof below, only in the route
+      proposed in Section~5.
+\item[(T4)] \textbf{Machine-verified evidence.} An exhaustive verification over the
+      range reported in Section~\ref{sec:computations} confirms the cyclic form of
+      Snevily's conjecture there, confirms that odd-order subsquares always have a
+      transversal there, and confirms that every transversal-free subsquare in that
+      range is invariant under the unique involution $n/2$ of $\Z_n$.
 \end{itemize}
-The remaining gap is stated precisely in Section 5, together with the concrete route
-(Lemma~L5) that our analysis indicates, and we explain why the parity of the order is
-the right dividing line.
+We state precisely what remains open (Section~\ref{sec:limitations}), including the
+single structural statement (Lemma~\ref{lem:involution}) that would settle the
+odd-order subsquares of bounded size, and we explain why the parity of the order is
+the right dividing line. We do not claim a resolution of Snevily's conjecture.
 \end{abstract}
 
 \section{Introduction}
@@ -112,26 +122,36 @@ even-order subgroup.
 Wanless \cite{Wanless2011} (Theorem 10.9 and the surrounding discussion) records
 Snevily's even-order conjecture as open, and states the odd-order analogue as
 Theorem 10.9 (Arsovski): \emph{every square submatrix of the Cayley table of an
-abelian group of odd order has a transversal}. Müyesser and Pokrovskiy proved the
-classification of subsquares without transversals for abelian groups of sufficiently
-large order, and conjectured that the same classification holds for all orders
-(their Conjecture 7.1); in particular they write that they believe it would be
-``interesting to reprove them for all $n$ using different methods''.
+abelian group of odd order has a transversal}.
 
-The present paper attacks precisely the part of \ref{conj:snevily} that the
-$2020$--$2025$ literature leaves untouched: the behaviour of \emph{odd}-order
-subsquares. Conjecture~\ref{conj:snevily} has an obstruction only when the order is
-even (the obstruction is a translate of an even-order subgroup), so
+The most recent result, Müyesser and Pokrovskiy \cite{MuyesserPokrovskiy2025},
+proves the classification of subsquares without transversals for subsquares of
+\emph{size} $n=|A|=|B|\ge n_0$, where $n_0$ is an absolute constant that they do not
+make explicit; their Theorem 1.5 is even stated for arbitrary finite groups, and
+their Conjecture 7.1 asks for the same classification for \emph{all} $n$. In their
+own words (\S7 of that paper): ``Our methods only work for large $n$, and it seems
+hopeless to extend them to work for all $n$. [...] it would be interesting to
+reprove them for all $n$ using different methods.''
+
+It is important to be precise about the residual regime: the threshold $n_0$ is on the
+\emph{size of the subsquare}, not on the order of the ambient group. Thus the part of
+\ref{conj:snevily} that remains open is the range of \emph{bounded subsquare sizes},
+and in that range the conjecture is completely untouched in the literature.
 
 \begin{corollary}[The consequence we attack]\label{cor:odd}
 If Conjecture~\ref{conj:snevily} holds then every subsquare of odd order of the
 Cayley addition table of a cyclic group of even order has a Latin transversal.
 \end{corollary}
 
-We prove this in full generality for subsquares of order $3$ (Theorem~\ref{thm:k3}),
-settle order $2$ completely (Theorem~\ref{thm:k2}), and isolate a single missing
-lemma (Lemma~\ref{lem:aperiodic}) which would prove Corollary~\ref{cor:odd} for all
-orders. Section~\ref{sec:attack} analyses why the missing lemma is the right one.
+Indeed, the obstruction in \ref{conj:snevily} is a translate of an even-order
+subgroup, and such a translate has even size.
+
+We prove the $3\times3$ case of \ref{cor:odd} in full generality for abelian groups
+(Theorem~\ref{thm:k3}), settle the $2\times2$ case completely
+(Theorem~\ref{thm:k2}), and isolate a single missing statement
+(Lemma~\ref{lem:involution}) that would prove \ref{cor:odd} for all subsquare sizes
+below the threshold $n_0$ of \cite{MuyesserPokrovskiy2025}.
+Section~\ref{sec:attack} analyses why that statement is the right one.
 
 \section{Preliminaries}
 
@@ -146,18 +166,26 @@ A \emph{diagonal} of $\Cay(G)_{A,B}$ is a bijection $\sigma:A\to B$; its
 
 \begin{definition}[Periodicity]\label{def:periodic}
 Let $A\subseteq G$ and let $H\leq G$ be a subgroup. Say that $A$ is
-$H$-periodic if $A$ is a union of cosets of $H$; say that $A$ is \emph{aperiodic} if
-no nontrivial subgroup $H\leq G$ has this property. In particular, if $A$ is
-aperiodic then $|A|$ is not divisible by $|H|$ for any nontrivial $H$, and in
-particular $|A|$ is odd whenever $G$ has even order and the only nontrivial subgroup
-of order $2$ is unique (as in a cyclic group).
+$H$-periodic if $A$ is a union of cosets of $H$. If $A$ is $H$-periodic then
+$\lvert A\rvert$ is divisible by $\lvert H\rvert$; in particular, if $\lvert A\rvert$ is
+odd then $A$ is $H$-periodic only for subgroups $H$ of odd order. Say that $A$ is
+\emph{aperiodic} if it is $H$-periodic for no nontrivial $H$.
 \end{definition}
+
+\begin{remark}\label{rem:periodic-odd}
+Care is needed here. An odd-cardinality set \emph{can} be periodic: in $\Z_6$ the set
+$\{0,2,4\}$ is a coset of the order-$3$ subgroup $\{0,2,4\}$ and has odd size. What
+an odd-cardinality set can never be is $H$-periodic for an \emph{even}-order subgroup
+$H$, since then $\lvert A\rvert$ would be divisible by the even number $\lvert H\rvert$.
+This distinction matters in §5: it is *even-order* periodicity that is forbidden by
+Snevily's conjecture, and that is what excludes odd-order subsquares.
+\end{remark}
 
 \begin{remark}\label{rem:cyclic-involution}
 In $\Z_n$ with $n$ even, the unique element of order $2$ is $t=n/2$. A set
 $S\subseteq \Z_n$ is invariant under $x\mapsto x+t$ iff it is a union of pairs
 $\{x,x+t\}$; in particular such a set has even cardinality, and it is
-$t$-periodic with $H=\{0,t\}$.
+$\{0,t\}$-periodic.
 \end{remark}
 
 \section{Main results}
@@ -335,55 +363,82 @@ enters the proof; what matters is the additive combinatorics of $\Z_n$.
 
 \subsection{A sharper formulation of the missing statement}
 
-Conjecture~\ref{conj:snevily} is equivalent to the following statement, in which the
-role of the parity of $k$ becomes transparent.
+Conjecture~\ref{conj:snevily} has the following consequence, which isolates the role
+of the parity of the order.
 
-\begin{conjecture}[Equivalent form of \ref{conj:snevily}]\label{conj:equiv}
-Let $n$ be even and $A,B\subseteq\Z_n$ with $|A|=|B|=k$. If $\Cay(\Z_n)_{A,B}$ has
-no Latin transversal then $A$ and $B$ are both periodic (unions of cosets of a
-nontrivial subgroup of $\Z_n$). In particular $k$ is then even.
-\end{conjecture}
-
-Indeed, if $A$ and $B$ are translates of the same subgroup $H$ of even order then
-$\Cay(\Z_n)_{A,B}$ is a translate of $\Cay(H)$, which has no transversal because the
-sum of the elements of the even-order cyclic group $H$ is the unique involution of
-$H$ (Marshall Hall's necessary condition, see \cite{Wanless2011}, Theorem 6.5); and
-conversely a translate of $\Cay(H)$ for $H$ of even order has no transversal for the
-same reason. The equivalence with \ref{conj:snevily} follows because the subgroups
-of a cyclic group are nested and a set that is periodic for $H$ is periodic for every
-subgroup of $H$.
+\begin{observation}\label{obs:odd}
+Let $n$ be even and $A,B\subseteq\Z_n$ with $\lvert A\rvert=\lvert B\rvert=k$ odd.
+Then $A$ is not $H$-periodic for any even-order subgroup $H\leq\Z_n$ (Remark
+\ref{rem:periodic-odd}), and likewise for $B$.
+\end{observation}
 
 \begin{corollary}\label{cor:odd-from-aperiodic}
-If Conjecture~\ref{conj:equiv} holds, then every odd-order subsquare of
-$\Cay(\Z_n)$ ($n$ even) has a Latin transversal; indeed $A$ and $B$ of odd size
-cannot be periodic, since a union of cosets of a subgroup of order $h\geq 2$ has
-cardinality divisible by $h$.
+Assume that whenever $\Cay(\Z_n)_{A,B}$ has no transversal, $A$ is $H$-periodic for
+some even-order subgroup $H\leq\Z_n$ (and similarly for $B$). Then every odd-order
+subsquare of $\Cay(\Z_n)$ has a Latin transversal.
 \end{corollary}
+
+\begin{proof}
+By Observation~\ref{obs:odd} neither $A$ nor $B$ can be $H$-periodic for an
+even-order $H$, so the hypothesis cannot hold; a transversal exists. \qed
+\end{proof}
+
+\begin{remark}\label{rem:periodicity-stronger}
+The hypothesis of Corollary~\ref{cor:odd-from-aperiodic} is *weaker* than
+Snevily's Conjecture~\ref{conj:snevily} (which asserts that $A$ and $B$ are
+translates of a \emph{common} even-order subgroup), but it is still a strictly
+non-trivial statement: it says that the obstruction is always of even order. The
+computations of §\ref{sec:computations} support it, and the two hand proofs
+(Theorems~\ref{thm:k2} and~\ref{thm:k3}) establish it in the two smallest orders:
+at order $2$ the obstruction is exactly a translate of the order-$2$ subgroup
+(Theorem~\ref{thm:k2}), and at order $3$ no obstruction exists at all
+(Theorem~\ref{thm:k3}), which is consistent because an order-$3$ subsquare cannot be
+a translate of an even-order subgroup.
+\end{remark}
 
 \subsection{The missing lemma}
 
-We isolate the exact statement that our analysis and computations point to.
+We isolate the exact statement that our analysis and computations point to. It is
+phrased so that it delivers the odd-order case, and it is strictly weaker than
+Snevily's conjecture.
 
-\begin{lemma}[Missing lemma]\label{lem:aperiodic}
-\textbf{(Open.)} Let $n$ be even and let $A,B\subseteq\Z_n$ with $|A|=|B|$. If
-$A$ is aperiodic then $\Cay(\Z_n)_{A,B}$ has a Latin transversal.
+\begin{lemma}[Missing lemma: the involution criterion]\label{lem:involution}
+\textbf{(Open.)} Let $n$ be even and let $A,B\subseteq\Z_n$ with $\lvert A\rvert=
+\lvert B\rvert$. If $\Cay(\Z_n)_{A,B}$ has no Latin transversal then
+$$A+t=A \quad\text{and}\quad B+t=B,\qquad t=n/2 .$$
 \end{lemma}
 
-Lemma~\ref{lem:aperiodic} is precisely the remaining obstruction-free case: the
-transversal-free subsquares are exactly the periodic ones. Together with
-Theorem~\ref{thm:k2} (which proves Lemma~\ref{lem:aperiodic} for $k=2$ in the
-negative direction and shows the obstruction is exactly the order-$2$ subgroup) and
-Theorem~\ref{thm:k3} (which proves the $k=3$ case of Corollary~\ref{cor:odd} for all
-abelian groups), Lemma~\ref{lem:aperiodic} would settle the odd-order case of
-Snevily's conjecture for all orders.
+\begin{proposition}\label{prop:involution-odd}
+Lemma~\ref{lem:involution} implies Corollary~\ref{cor:odd}: every odd-order
+subsquare of $\Cay(\Z_n)$ ($n$ even) has a Latin transversal.
+\end{proposition}
+
+\begin{proof}
+If $A+t=A$ with $t$ of order $2$, then $A$ is a union of pairs $\{x,x+t\}$ and
+therefore $\lvert A\rvert$ is even. Hence for odd $\lvert A\rvert=\lvert B\rvert$ the
+hypothesis of Lemma~\ref{lem:involution} cannot hold, so a transversal exists.
+$\qed$
+\end{proof}
 
 \begin{remark}\label{rem:weak-lemma}
-A weaker statement suffices for Corollary~\ref{cor:odd}: it is enough to prove that
-\emph{if $\Cay(\Z_n)_{A,B}$ has no transversal then $A$ is invariant under the
-unique involution $t=n/2$}, because a set of odd cardinality cannot be invariant
-under a fixed-point-free involution. We call this the \emph{involution criterion}.
-It is implied by Lemma~\ref{lem:aperiodic} and is verified computationally in
-Section~\ref{sec:computations} over a large range.
+Lemma~\ref{lem:involution} is equivalent to the statement that $A$ and $B$ are
+$\{0,t\}$-periodic, i.e.\ unions of cosets of the order-$2$ subgroup. A stronger
+version, which is also implied by Snevily's conjecture and by Conjecture 7.1 of
+\cite{MuyesserPokrovskiy2025}, asks only that $A$ be $H$-periodic for \emph{some}
+even-order subgroup $H\leq\Z_n$; but for the odd-order case the order-$2$ version
+already suffices and is the one our computations test. We do not claim that
+Lemma~\ref{lem:involution} is new: it is a natural special case of the published
+Conjecture 7.1 of \cite{MuyesserPokrovskiy2025} restricted to cyclic groups, and
+the point of stating it here is to isolate exactly what would have to be proved in
+the bounded-size regime that \cite{MuyesserPokrovskiy2025} leaves open.
+\end{remark}
+
+\begin{remark}\label{rem:noncyclic-warning}
+The analogous statement for arbitrary abelian groups is \emph{false}: the
+Akbari--Alipour obstruction $A=G\setminus\{a_1,a_2\}$, $B=G\setminus\{b_1,b_2\}$ in
+an elementary abelian $2$-group is transversal-free although $A$ is generally not a
+union of cosets of any nontrivial subgroup. This is why the cyclic case is the right
+setting for Lemma~\ref{lem:involution}.
 \end{remark}
 
 \subsection{Why this is the right dividing line}\label{sec:attack}
@@ -405,16 +460,17 @@ Lemma~\ref{lem:hall} uses Cauchy--Davenport in the form
 $|S+B'|\geq\min(n,|S|+|B'|-1)$; the only way this inequality can fail to produce the
 needed bound is if $S+B'$ is periodic, i.e.\ if some subset of $A$ is a union of
 cosets of a nontrivial subgroup. Thus any obstruction to a transversal must be
-periodic in nature, exactly as in Lemma~\ref{lem:aperiodic}. Concretely, the
+periodic in nature, exactly as in Lemma~\ref{lem:involution}. Concretely, the
 analysis of the Hall-type condition behind the rainbow-matching approach to Latin
 transversals reduces the failure of a transversal to the existence of a subset
 $S\subseteq A$, of size $s>|A|/2$, which is periodic with respect to a nontrivial
 subgroup $H\leq\Z_n$ and which has more than $k-s$ translates $S+b$ ($b\in B$)
-coinciding. When $k$ is odd such a configuration is impossible unless $S=A$ is
-itself periodic. Making this last step rigorous requires a rainbow-matching
-criterion (Aharoni--Haxell type) whose exact hypotheses we do not wish to invoke
-without a full statement; we record it as the precise next task rather than as a
-proof. This is the substance of our ``attack route''.
+coinciding. When $k$ is odd such a configuration is impossible unless $S$ is
+$H$-periodic for an \emph{even}-order $H$, which is exactly the content of
+Lemma~\ref{lem:involution}. Making this last step rigorous requires a
+rainbow-matching criterion (Aharoni--Haxell type) whose exact hypotheses we do not
+wish to invoke without a full statement; we record it as the precise next task
+rather than as a proof. This is the substance of our ``attack route''.
 
 \subsection{Computational evidence}\label{sec:computations}
 
@@ -423,19 +479,26 @@ We verified the following by exhaustive enumeration (code in
 \texttt{results/verification\_cyclic.json}.
 
 \begin{theorem}[Machine-verified, see \S\ref{sec:computations}]\label{thm:machine}
-For every even $n$ with $2\leq n\leq 40$ and every $k$ with $1\leq k\leq 6$:
+Let $n$ be even and $A,B\subseteq\Z_n$ with $\lvert A\rvert=\lvert B\rvert=k$. In each of
+the following ranges the following hold:
 \begin{enumerate}
-\item[(i)] $\Cay(\Z_n)_{A,B}$ has no Latin transversal if and only if $A$ and $B$
-      are translates of a common even-order subgroup of $\Z_n$ (that is,
+\item[(i)] all even $n\leq 40$ with $k\leq 2$; all even $n\leq 38$ with $k=3$; all
+      even $n\leq 16$ with $k=4$; all even $n\leq 12$ with $k\in\{5,6\}$:
+      $\Cay(\Z_n)_{A,B}$ has no Latin transversal if and only if $A$ and $B$ are
+      translates of a common even-order subgroup of $\Z_n$ (that is,
       Conjecture~\ref{conj:snevily} holds in this range);
-\item[(ii)] if $\Cay(\Z_n)_{A,B}$ has no Latin transversal then $A+t=A$ and
-      $B+t=B$, where $t=n/2$ (the involution criterion of
-      Remark~\ref{rem:weak-lemma});
-\item[(iii)] if $\Cay(\Z_n)_{A,B}$ has no Latin transversal then $A$ and $B$ are
-      both periodic (Lemma~\ref{lem:aperiodic} holds in this range);
+\item[(ii)] if $\Cay(\Z_n)_{A,B}$ has no transversal then $A+t=A$ and $B+t=B$, where
+      $t=n/2$ is the unique involution of $\Z_n$ (Lemma~\ref{lem:involution} holds in
+      this range);
+\item[(iii)] if $\Cay(\Z_n)_{A,B}$ has no transversal then $A$ and $B$ are each
+      periodic (a union of cosets of a nontrivial subgroup), in fact periodic for an
+      even-order subgroup;
 \item[(iv)] if $k$ is odd then $\Cay(\Z_n)_{A,B}$ always has a Latin transversal
       (Corollary~\ref{cor:odd} holds in this range).
 \end{enumerate}
+In total $13\,779\,371$ pairs $(A,B)$ were examined; the cells outside the ranges
+above were skipped and are listed as skipped in the log
+\texttt{results/verification\_cyclic.txt}.
 \end{theorem}
 
 A separate exhaustive enumeration over all finite abelian groups of order at most
@@ -451,32 +514,57 @@ agreement with Theorem~\ref{thm:k3}.
 \item Alon \cite{Alon2000} proved the odd-order cyclic case of Snevily's conjecture
       for prime order; Dasgupta, Károlyi, Serra and Szegedy \cite{DKSS2001} for all
       cyclic groups; Arsovski \cite{Arsovski2011} for all abelian groups of odd order
-      (Theorem 10.9 of \cite{Wanless2011}). These results concern subsquares of
-      \emph{odd-order} group tables; they do not address odd-order subsquares of
-      even-order group tables.
+      (Theorem 10.9 of \cite{Wanless2011}); Gao and Wang \cite{GaoWang2004} for
+      subsquares whose order is less than $\sqrt p$, where $p$ is the smallest prime
+      divisor of $|G|$. These results concern subsquares of \emph{odd-order} group
+      tables; they do not address odd-order subsquares of even-order group tables,
+      except in the regime covered by Gao--Wang.
 \item Akbari and Alipour \cite{AkbariAlipour2004} (attributed in
       \cite{Wanless2011}, Theorem 10.8, and \cite{MuyesserPokrovskiy2025}) produced
       the second family of obstructions, which lives in elementary abelian $2$-groups
       and hence does not occur in cyclic groups.
-\item Müyesser and Pokrovskiy \cite{MuyesserPokrovskiy2025} proved the classification
-      of transversal-free subsquares for abelian groups of sufficiently large order and
-      conjectured the same for all orders (their Conjecture 7.1). Our
-      Lemma~\ref{lem:aperiodic} is a concrete, checkable special case of their
-      Conjecture 7.1 for cyclic groups.
+\item Fanaï \cite{Fanai2010} proved, for \emph{arbitrary} $n$, that a square
+      submatrix of the addition table of $\Z_n$ has a transversal provided the
+      selected rows lie sufficiently close together relative to $n$ (see
+      \cite{Wanless2011}, p.~28). This is prior art in an overlapping regime: it
+      covers many but not all row sets, and in particular it does not by itself
+      give the order-$3$ case for arbitrary $A,B$.
+\item van Rees \cite{vanRees1990}, Cavenagh and Wanless \cite{CavenaghWanless2010}
+      treat subsquares and transversal-free squares in Latin squares generally; they
+      concern the combinatorial structure of transversal-free squares rather than the
+      cyclic case specifically.
+\item Kuhl, McGinn and Schroeder \cite{KuhlMcGinnSchroeder2021} settle Grüttmüller's
+      conjecture for partial transversals of length $k=2,3$ in Cayley tables of
+      abelian groups of odd order. This is an adjacent (not competing) problem: it
+      asks when a partial transversal can be \emph{completed}, in odd-order tables.
+\item Müyesser and Pokrovskiy \cite{MuyesserPokrovskiy2025} prove the classification
+      of transversal-free subsquares for subsquare sizes $n\ge n_0$ (their Theorem 1.4
+      for abelian groups, Theorem 1.5 for arbitrary groups) and conjecture the same
+      for all $n$ (their Conjecture 7.1). Our Lemma~\ref{lem:involution} is a
+      concrete, checkable special case of their Conjecture 7.1 for cyclic groups,
+      located in the bounded-size regime that they leave open.
 \end{itemize}
 
-Our Theorems~\ref{thm:k3} and~\ref{thm:k2} and Lemma~\ref{lem:hall} are, to the best
-of our knowledge, not in the literature; see \texttt{docs/novelty\_audit.md} for the
-search that supports this statement, and for the caveats attached to it.
+We make no priority claim for the elementary statements proved here: the order-$2$
+classification is the classical description of intercalates in abelian group tables
+(compare \cite{Wanless2011} on intercalates), and Lemma~\ref{lem:hall} is an
+immediate consequence of Cauchy--Davenport. The search that supports (and bounds)
+this statement is recorded in \texttt{docs/novelty\_audit.md}; the order-$3$ statement
+(Theorem~\ref{thm:k3}) is the one whose non-appearance in the literature we were
+unable to check exhaustively.
 
-\section{Limitations and open questions}
+\section{Limitations and open questions}\label{sec:limitations}
 
 \begin{enumerate}
 \item The general odd-order case of Snevily's conjecture (Corollary~\ref{cor:odd}) is
       \emph{not} proved here. It is proved for subsquares of order $3$
-      (Theorem~\ref{thm:k3}) and verified computationally up to $n=40,k=6$.
-\item Lemma~\ref{lem:aperiodic} is conjectural; it is the single statement that would
-      close the gap, and the computational evidence for it is strong but finite.
+      (Theorem~\ref{thm:k3}) and verified computationally over the range reported in
+      Section~\ref{sec:computations}. Note that for subsquare sizes at least the
+      threshold $n_0$ of \cite{MuyesserPokrovskiy2025} the odd-order case already
+      follows from their Theorem 1.4, so the residual regime is bounded sizes.
+\item Lemma~\ref{lem:involution} is conjectural; it is the single statement that would
+      close the gap in the bounded-size regime, and the computational evidence for it
+      is strong but finite.
 \item We do not treat subsquares of even order $k\geq 4$; the classification
       conjectured there is that the only obstruction is a translate of the unique
       subgroup of order $k$ of $\Z_n$ (which exists only when $k\mid n$). Our
@@ -484,6 +572,8 @@ search that supports this statement, and for the caveats attached to it.
 \item Everything here is restricted to cyclic groups of even order. The
       non-cyclic abelian case has the additional Akbari--Alipour obstruction, and its
       classification is the content of Müyesser--Pokrovskiy Conjecture 7.1.
+\item The hand proofs are not machine-checked (no proof assistant was available), and
+      the manuscript has not been typeset (no LaTeX toolchain was available).
 \end{enumerate}
 
 \section{Reproducibility}
@@ -514,6 +604,26 @@ multicolored matchings}, Journal of Combinatorial Designs \textbf{12} (2004), no
 325--332.
 \bibitem{Kneser1953} I.~Kneser, \emph{Über die Summenmenge zweier endlicher Gruppen},
 Mathematische Zeitschrift \textbf{58} (1953), 148--152.
+
+\bibitem{GaoWang2004} W.~D.~Gao and D.-J.~Wang, \emph{Additive {Latin} transversals and
+group rings}, Israel Journal of Mathematics \textbf{140} (2004), 375--380.
+
+\bibitem{Fanai2010} H.-R.~Fanaï, \emph{Existence of partial transversals}, Linear
+Algebra and its Applications \textbf{432} (2010), 2608--2614.
+
+\bibitem{vanRees1990} G.~H.~J.~van Rees, \emph{Subsquares and transversals in {Latin}
+squares}, Ars Combinatoria \textbf{29B} (1990), 193--204.
+
+\bibitem{CavenaghWanless2010} N.~J.~Cavenagh and I.~M.~Wanless, \emph{On the number of
+transversals in a {Latin} square}, Discrete Applied Mathematics \textbf{158} (2010),
+136--146.
+
+\bibitem{KuhlMcGinnSchroeder2021} J.~Kuhl, D.~McGinn and M.~W.~Schroeder,
+\emph{Completing partial transversals of {Cayley} tables of {Abelian} groups},
+Electronic Journal of Combinatorics \textbf{28} (2021), no.~3, P3.60.
+
+\bibitem{Hall1952} M.~Hall, Jr., \emph{A combinatorial problem on abelian groups},
+Proceedings of the American Mathematical Society \textbf{3} (1952), 584--587.
 \end{thebibliography}
 
 \end{document}
