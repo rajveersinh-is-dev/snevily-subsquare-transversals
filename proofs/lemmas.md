@@ -17,23 +17,23 @@ negated. $\square$
 *Status: proved. Used in Theorem 3.1 (order 3) and in the analysis of the
 order-2 case.*
 
-## Lemma 1 (Cauchy–Davenport for cyclic groups)
+## Lemma 1 (Cauchy–Davenport for prime cyclic groups) — CORRECTED
 
-For nonempty $X,Y\subseteq\Z_n$,
-$$\lvert X+Y\rvert \;\ge\; \min\bigl(n,\ \lvert X\rvert+\lvert Y\rvert-1\bigr).$$
+For a **prime** $p$ and nonempty $X,Y\subseteq\Z_p$,
+$$\lvert X+Y\rvert \;\ge\; \min\bigl(p,\ \lvert X\rvert+\lvert Y\rvert-1\bigr).$$
 
-**Source.** This is the cyclic case of Kneser's addition theorem (1953): with $H$ the
-stabiliser of $X+Y$ one has
-$\lvert X+Y\rvert\ge\lvert X+H\rvert+\lvert Y+H\rvert-\lvert H\rvert\ge
-\lvert X\rvert+\lvert Y\rvert-\lvert H\rvert$, and $\lvert H\rvert=1$ unless $X+Y$ is
-periodic; in the periodic case the same formula with $H$ gives the bound
-$\lvert X+Y\rvert\ge\lvert X+H\rvert+\lvert Y+H\rvert-\lvert H\rvert\ge \lvert H\rvert$
-and one checks directly that the stated inequality still holds.
+**Status: established fact (classical, Cauchy–Davenport 1896).**
 
-*Status: established fact (cited). Hypotheses verified at each use: $X,Y$ nonempty,
-subsets of $\Z_n$. Independently spot-checked by exhaustive enumeration for
-$n\le 12$, $|\X|,|Y|\le 4$ (script `experiments/src/reviewer2_kneser_check.py` if
-present, else the inline check in the audit trail).*
+**Correction made during the review phase.** An earlier draft of this file asserted
+the same bound for *all* cyclic groups $\Z_n$. **That is false**: the bound
+$|X+Y|\ge\min(n,|X|+|Y|-1)$ holds in $\Z_n$ only when $X+Y$ is *aperiodic*.
+The general statement is Kneser's theorem: with $H$ the stabiliser of $X+Y$,
+$$|X+Y|\ \ge\ |X+H|+|Y+H|-|H|,$$
+and this recovers the Cauchy–Davenport value only when $H=\{0\}$. Concrete
+counterexample to the false version: in $\Z_4$, $X=Y=\{0,2\}$ gives
+$|X+Y|=2<3=\min(4,2+2-1)$. The defect was found by the proof-auditor review
+(`docs/adversarial_reviews.md`, D1) and is the reason Lemma 3 below is now stated
+for prime moduli only.
 
 ## Lemma 2 (Hall's marriage theorem — used as a black box)
 
@@ -42,33 +42,33 @@ if $\lvert N(S)\rvert\ge\lvert S\rvert$ for every $S\subseteq X$.
 
 **Status: established fact (classical).**
 
-## Lemma 3 (Hall-type robustness for subsquares of cyclic group tables)
+## Lemma 3 (Hall-type hypothesis check for subsquares of PRIME cyclic group tables)
 
-*This is L3 in the paper; it is the one genuinely new general-purpose tool obtained.*
+*This is L3 in the paper. An earlier draft stated it for all $\Z_n$; that version
+was **false** (see the counterexample below) and is retracted.*
 
-Let $A,B\subseteq\Z_n$ with $|A|=|B|=k$; let $X'\subseteq A$ with
-$\lvert X'\rvert=s\ge1$; and let $F\subseteq A+B$ with $\lvert F\rvert=s-1$. Let
+Let $n$ be a **prime**, $A,B\subseteq\Z_n$ with $|A|=|B|=k$; let $X'\subseteq A$ with
+$\lvert X'\rvert=s\geq1$; and let $F\subseteq A+B$ be any set of $s-1$ symbols. Let
 $\Gamma$ be the bipartite graph with parts $X'$ and $B$ in which $a\in X'$ is joined to
 $b\in B$ iff $a+b\notin F$. Then $\Gamma$ has a matching saturating $X'$.
 
-**Proof.** By Lemma 2 it is enough to show $\lvert N(S)\rvert\ge\lvert S\rvert$ for
-every $S\subseteq X'$, where
-$N(S)=\{b\in B:\exists a\in S,\ a+b\notin F\}$.
-Assume $\lvert N(S)\rvert<\lvert S\rvert=s$ and put $B'=B\setminus N(S)\neq\emptyset$
-(the set is non-empty because $\lvert N(S)\rvert<s\le\lvert B\rvert$). For all
-$a\in S$, $b\in B'$ we have $a+b\in F$, so $S+B'\subseteq F$ and
-$\lvert S+B'\rvert\le\lvert F\rvert=s-1$. On the other hand Lemma 1 gives
-$\lvert S+B'\rvert\ge\min(n,s+\lvert B'\rvert-1)\ge\min(n,s)=s$, a contradiction. $\square$
+**Proof.** By Lemma 2 it is enough to show: for every $S\subseteq X'$, the
+neighbourhood
+$N(S)=\{b\in B:\exists a\in S \text{ with } a+b\notin F\}$
+satisfies $|N(S)|\geq|S|$. Suppose $|N(S)|<|S|$; put $s'=|S|$ and
+$B'=B\setminus N(S)\neq\emptyset$ (non-empty because $|N(S)|<s'\leq|B|$). Every
+$a\in S$, $b\in B'$ has $a+b\in F$, so $S+B'\subseteq F$ and
+$|S+B'|\leq s-1$. By Lemma 1 (prime modulus), $|S+B'|\geq\min(p,s'+|B'|-1)$; if
+$s'+|B'|-1\geq p$ this contradicts $|S+B'|\leq s-1$ directly, otherwise
+$s'+|B'|-1\leq s-1$, i.e.\ $|B'|\leq s-s'$. Hence
+$|N(S)|=k-|B'|\geq k-s+s'\geq s'$ (as $k\geq s$), contradicting $|N(S)|<s'$. $\square$
 
-**Remarks.**
-* The parity of $k$ plays no role; the proof is purely additive.
-* The lemma fails in general if one asks for $|F|=s$ instead of $s-1$: for
-  $A=B=\{0,n/2\}\subseteq\Z_n$ ($n$ even) and $X'=A$, $F=A+B$ the graph has no
-  edges at all. The threshold $|F|=\lvert X'\rvert-1$ is therefore sharp.
-* Consequence: if a subsquare of $\mathrm{Cay}(\mathbb{Z}_n)$ has no transversal,
-  then for every $X'\subseteq A$ and every set of $|X'|-1$ symbols, the remaining
-  cells still match $X'$ injectively into $B$. The failure of a transversal must
-  therefore be a *global* phenomenon — which is what the periodicity analysis in the
-  paper exploits.
+**Counterexample to the composite-modulus version.** In $\Z_4$ take
+$A=B=\{0,1,2\}$, $X'=A$ ($s=3$) and $F=\{0,2\}$ ($|F|=s-1$): row $0$ and row $2$
+each have only column $1$ available, so no matching saturates $X'$. The failure is
+exactly the periodic case (Remark 3.5 of the paper).
 
-*Status: proved from Lemma 1 (established) and Lemma 2 (established).*
+**Status: proved for prime $n$ from Lemma 1 (established) and Lemma 2
+(established). The composite-modulus version is retracted as false. The lemma is used
+in no proof of T1, T2 or the involution criterion; it is the hypothesis-verification
+step of the route proposed in the paper's Section 5.**

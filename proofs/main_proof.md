@@ -54,11 +54,18 @@ From (I.1) and (I.2), $2y=0$. Finally $D_2=(-x,x,2y)$ must fail, but:
 
 So $D_2$ does not fail — contradiction. Case I is impossible.
 
-*Step 3 (Case II: $y+v=0$).* Interchanging the roles of $A$ and $B$ replaces
-$(x,y,u,v)$ by $(u,v,x,y)$ and permutes the six diagonals ($D_3\leftrightarrow D_6$,
-$D_2\mapsto D_2$, $D_5\mapsto D_5$, $D_1,D_4$ fixed); the property "all six
-diagonals fail" is preserved. Under this interchange the condition $y+v=0$ becomes
-$x+u=0$, i.e. Case I. Hence Case II is impossible.
+*Step 3 (Case II: $y+v=0$).* Relabel the two non-base elements of $A$ and of $B$
+**simultaneously**, i.e.\ replace $(x,y,u,v)$ by $(y,x,v,u)$. This is a legal
+re-normalisation: which of the two non-base elements of $A$ is called $x$ is a free
+choice, and we make the same choice in $B$; the six diagonals are permuted among
+themselves, so the hypothesis "all six fail" is preserved. In the new labels the
+Case-I condition is $x'+u'=y+v=0$, i.e.\ Case I, which is impossible. Hence Case II
+is impossible.
+
+(Corrected during the review phase: an earlier draft justified this step by
+"interchanging the roles of $A$ and $B$", which does **not** map Case II to Case I;
+the simultaneous relabelling above is the correct symmetry, as the proof-auditor
+review verified symbolically -- see `docs/adversarial_reviews.md`, D2.)
 
 *Step 4 (Case III: $x+u=y+v=:s$).* Cases I and II are excluded, so $s\neq0$. Now
 $D_2=(u,x,s)$ fails, so one of $u=x$, $u=s$, $x=s$ holds. The second gives
@@ -134,10 +141,11 @@ $\{0,n/2\}$.
 
 See [`lemmas.md`](lemmas.md) for the statement and proof.
 
-**Consequence used in the paper.** If $\mathrm{Cay}(\mathbb{Z}_n)_{A,B}$ has no Latin
-transversal, then for every $X'\subseteq A$ and every set of $\lvert X'\rvert-1$
-symbols, the cells with symbol outside that set still match $X'$ injectively into
-$B$. Any obstruction must therefore be global; the paper shows by the case analysis
-of T1 that the global obstruction at order $3$ is exactly a translate of the
-order-$2$ subgroup, and the computations show that in the verified range the global
-obstruction is exactly a translate of an even-order subgroup, i.e. *periodicity*.
+**Status and consequence.** Lemma 3 is proved for **prime** $n$ only; the
+composite-modulus version was retracted as false during the review phase (see
+`docs/adversarial_reviews.md`, D1). It is used in **no** proof of T1, T2 or the
+involution criterion. Its role is to make explicit the hypothesis-verification step
+of the *proposed* route of the paper: for composite $n$ the Kneser form shows that a
+failure of the matching condition can only occur when some $S+B'$ is **periodic**,
+which is exactly the structural feature of the obstruction (a translate of a
+subgroup).

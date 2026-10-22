@@ -35,6 +35,51 @@ artefact `reviewer2_audit.py` is retained in the repository root for inspection.
 
 ---
 
+## Reviewer 2 — the proof auditor
+
+**Verdict: T1 and T2 stand (T1 needed one sentence replaced); L3 was a FALSE lemma;
+the machine-verified range was overstated in six documents.** The audit re-derived
+T1 and T2 from the definitions, validated every citation against the primary source
+(Wanless's survey PDF was downloaded and Theorems 6.5, 6.6, 10.8, 10.9 read
+verbatim; Müyesser–Pokrovskiy's Theorem 1.4 / 1.5 / Conj. 7.1 read from the
+arXiv HTML; Marshall Hall's criterion independently validated on 2 924 cases), and
+re-ran the verification scripts (reproducing the reported output exactly).
+
+### Objections and resolutions
+
+| # | Objection (severity) | Resolution |
+|---|---|---|
+| R2.1 | **CRITICAL — Lemma L3 is false.** The proof used "$\lvert X+Y\rvert\ge\min(n,\lvert X\rvert+\lvert Y\rvert-1)$ for cyclic groups", but that bound is Cauchy–Davenport and holds only for **prime** $n$ (or for aperiodic sumsets). Explicit counterexample: $n=4$, $A=B=\{0,1,2\}$, $X'=A$, $F=\{0,2\}$ — rows $0$ and $2$ both have only column $1$ available. 664 counterexamples for $n\le7$, 0 for prime $n$. A second, independent error: the proof silently identified $\lvert S\rvert$ with $s$, while Hall's condition must hold for every $S\subseteq X'$. | **Fixed.** L3 is now stated **for prime $n$ only**, with a correct proof (the audit's own repair, using $\lvert B'\rvert\le s-s'$ and $k\ge s$). Remark 4.4 records the composite-modulus counterexample and explains that the failure is exactly the *periodic* case. Every "proved theorem / new contribution / immediate consequence of Cauchy–Davenport" description of L3 in the abstract, `proofs/lemmas.md`, `proofs/main_proof.md`, `docs/proof_ledger.md`, `docs/novelty_audit.md`, `docs/problem_statement.md`, `README.md` and `results/theorem_status.md` was corrected. L3 is used in no proof, so no other result was affected. |
+| R2.2 | **MAJOR — Theorem T1's Case II reduction rested on a false symmetry claim.** The manuscript said "interchanging the roles of $A$ and $B$" maps Case II to Case I; it does not (transposition maps Case I to Case I), and the stated diagonal permutation was wrong. | **Fixed.** Case II now uses the correct symmetry: relabel the two non-base elements of $A$ and of $B$ **simultaneously**, $(x,y,u,v)\mapsto(y,x,v,u)$, which is a legal re-normalisation, permutes the six diagonals among themselves and turns $y+v=0$ into the Case-I condition. The audit verified this symbolically. The same correction was applied in `proofs/main_proof.md`. |
+| R2.3 | **MAJOR — the "exact verified range" was wrong in six documents.** With the `--max-pairs` guard, $k=3$ is verified only up to $n=22$ (cells $n=24\dots40$ are skipped: $4.1\times10^6$ pairs at $n=24$ against a $4\times10^6$ cap); 49 of the 114 cells in the claimed range were skipped, i.e. $4.5\times10^{-7}$ coverage. The script also exits $0$ without flagging the skips. | **Fixed.** The range is now stated correctly in all six documents ($k\le2$: $n\le40$; $k=3$: $n\le22$; $k=4$: $n\le16$; $k=5,6$: $n\le12$), and the script now prints an explicit "cells skipped" count and a banner saying the claimed range was **not** fully covered. |
+| R2.4 | **MINOR/MAJOR — the code's `is_periodic` did not implement the paper's definition** ("union of cosets" vs "a coset"); 217 disagreements for $n\le14$. | **Fixed.** `is_periodic` now tests $S+h=S$ for every $h\in H$, i.e.\ exactly the definition of Def. 2.2. |
+| R2.5 | **MINOR — algebra slip in Case III:** "$u=s=x+u$, i.e.\ $u=0$" should read "$x=0$". | **Fixed** (the contradiction still holds). |
+| R2.6 | **MINOR — ill-typed Observation 2.1** ($\varphi(a+s)$ undefined for $a\notin A-s$). | **Fixed**: $\varphi'(a+s)=\varphi(a)+t$. |
+| R2.7 | **MINOR — wrong group count** ("59 such groups"; the script emits 53 presentations, not canonically deduplicated). | **Fixed** in `results/verification_report.md` ("53 invariant-factor presentations covering the 37 isomorphism classes; the enumeration is deliberately not canonicalised"). |
+| R2.8 | **MINOR — no test covered L3.** | **Fixed**: a regression test was added that checks the prime-modulus lemma and asserts the composite counterexample (the lemma cannot pass for composite $n$). |
+| R2.9 | **MINOR — cross-reference drift** between `docs/`, `results/`, `README.md` and `paper/main.tex`. | **Fixed** by referring to results by **id** (T1, T2, L3, T4, L5) rather than by number. |
+| R2.10 | **MINOR — the `proofs/` mirror diverged from the paper** (Case II argument, Kneser bound, a false "independently spot-checked by exhaustive enumeration" claim, and a reference to a non-existent script). | **Fixed**: `proofs/lemmas.md` and `proofs/main_proof.md` were rewritten to match the corrected paper, the false spot-check claim and the non-existent script reference were removed. |
+
+### What the audit confirmed
+
+* **T1 is true**: independently re-derived from the definitions and exhaustively
+  verified over **all** abelian groups of order $\le24$ at $k=3$ — 0 failures.
+* **T2 is true and its proof is correct**: re-derived from the definitions and
+  exhaustively verified for all abelian groups of order $\le24$ — 0 mismatches.
+* Every citation checked against the primary source was **correct**, including the
+  subtle $n_0$-on-subsquare-size correction and Wanless's Corollary 6.6 (the
+  classical reason the obstruction has even order).
+* The literal statement of Marshall Hall's criterion was validated on 2 924 cases.
+
+### Objections the audit could not resolve
+
+No formal verification of T1/T2 (no proof assistant); novelty of the $3\times3$
+statement unestablished; the involution criterion (Lemma 5.1 of the paper) remains
+open and is implied by Müyesser–Pokrovskiy's published Conjecture 7.1, so it is not
+a new target.
+
+---
+
 ## Reviewer 3 — the senior research editor
 
 **Verdict: NOT PUBLISHABLE in present form; NEEDS MAJOR REVISION** (and a
@@ -97,15 +142,22 @@ protocol requires that failed arguments are not silently deleted.
 
 ## Objections that remain unresolved
 
-1. **No independent verification of the hand proofs.** No proof assistant was
-   available; the three personas are simulations, not referees; Reviewers 1 and 2 had
-   not returned at finalisation. The $3\times3$ case analysis has been checked by
-   hand, by an independent re-derivation, and by exhaustive enumeration over all
-   abelian groups of order $\le24$, but it is not formally verified.
+1. **No formal verification of the hand proofs.** No proof assistant was available;
+   the personas are simulations, not referees. The $3\times3$ case analysis has been
+   checked by hand, re-derived independently by the proof auditor, and verified
+   exhaustively over all abelian groups of order $\le24$ (0 failures), but it is not
+   formally verified.
 2. **The novelty of the $3\times3$ statement is not established.** The searches
    recorded in `docs/novelty_audit.md` did not find it, but the searches were not
    exhaustive and the statement is elementary enough to have been observed without
    being written down. No priority is claimed.
 3. **The computational range is small and the conjecture is open beyond it.**
 4. **Lemma 5.2 (the involution criterion) remains open.** It is the missing step, and
-   the project does not prove it.
+   the project does not prove it. It is also already implied by the published
+   Conjecture 7.1 of M\u00fcyesser\u2013Pokrovskiy, so it is not a new target.
+5. **The computational coverage is $4.5\times10^{-7}$ of the originally claimed
+   range**, and the guard that produces it (`--max-pairs`) is a blunt instrument: a
+   smarter, symmetry-normalised implementation would cover far more (translation
+   normalisation alone saves a factor $n^2$).
+6. **Reviewer 1 had not returned** at finalisation; the review of this package is
+   therefore two personas deep (auditor + editor), not three.

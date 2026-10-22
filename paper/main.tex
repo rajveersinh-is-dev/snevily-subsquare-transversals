@@ -58,12 +58,13 @@ computational check:
       its row set and column set are translates of the same order-$2$ subgroup.
       (This is the classical description of intercalates in abelian group tables,
       recorded here in the language of this paper.)
-\item[(L3)] \textbf{A Hall-type hypothesis check.} For $A,B\subseteq\Z_n$ with
-      $|A|=|B|=k$, $X'\subseteq A$ with $|X'|=s$ and any set $F$ of $s-1$ symbols of
-      the table, the cells of $A\times B$ whose symbol lies outside $F$ contain a
-      matching saturating $X'$. This is an immediate consequence of
-      Cauchy--Davenport; it is used in \emph{no} proof below, only in the route
-      proposed in Section~5.
+\item[(L3)] \textbf{A Hall-type hypothesis check, for prime moduli.} For $n$ prime,
+      $A,B\subseteq\Z_n$ with $|A|=|B|=k$, $X'\subseteq A$ with $|X'|=s$ and any set
+      $F$ of $s-1$ symbols of the table, the cells of $A\times B$ whose symbol lies
+      outside $F$ contain a matching saturating $X'$. The statement is \emph{false} for
+      composite $n$ unless an aperiodicity hypothesis is added (Remark
+      \ref{rem:hall-composite}); it is used in \emph{no} proof below, only in the route
+      proposed in Section~\ref{sec:attack}.
 \item[(T4)] \textbf{Machine-verified evidence.} An exhaustive verification over the
       range reported in Section~\ref{sec:computations} confirms the cyclic form of
       Snevily's conjecture there, confirms that odd-order subsquares always have a
@@ -99,7 +100,7 @@ $S_\varphi=\{a+\varphi(a):a\in A\}$, of cardinality $k$.
 
 \begin{observation}\label{obs:translate}
 If $\varphi$ is a transversal of $A\times B$ then so is $\varphi'$, where
-$\varphi'(a) = \varphi(a+s)+t$ for any $s,t\in G$; the symbol sets are translates of
+$\varphi'(a+s)=\varphi(a)+t$ for any $s,t\in G$; the symbol sets are translates of
 one another. Consequently the question ``does $A\times B$ have a transversal?'' is
 invariant under independently translating $A$ and $B$.
 \end{observation}
@@ -319,9 +320,9 @@ Conjecture~\ref{conj:snevily}.
 
 The following lemma is the main reusable tool we obtain; we believe it is new.
 
-\begin{lemma}\label{lem:hall}
-Let $A,B\subseteq\Z_n$ with $|A|=|B|=k$, let $X'\subseteq A$ with
-$|X'|=s\geq 1$, and let $F\subseteq A+B$ be any set of $s-1$ symbols. Then the
+\begin{lemma}[Hall-type hypothesis check, prime modulus]\label{lem:hall}
+Let $n$ be a \emph{prime} and let $A,B\subseteq\Z_n$ with $|A|=|B|=k$. Let $X'\subseteq A$
+with $|X'|=s\geq 1$, and let $F\subseteq A+B$ be any set of $s-1$ symbols. Then the
 bipartite graph with vertex classes $X'$ and $B$, in which $a\in X'$ is adjacent to
 $b\in B$ if and only if $a+b\notin F$, has a matching saturating $X'$.
 \end{lemma}
@@ -334,23 +335,35 @@ N(S)=\{b\in B:\ \exists a\in S \text{ with } a+b\notin F\}
 \]
 satisfies $|N(S)|\geq |S|$.
 
-Suppose to the contrary that $|N(S)|<|S|=s$ for some $S\subseteq X'$. Put
-$B'=B\setminus N(S)$. Since $|N(S)|<s\leq |B|$, the set $B'$ is non-empty. By
-definition of $N(S)$, every $a\in S$ and every $b\in B'$ satisfy $a+b\in F$; hence
+Suppose to the contrary that $|N(S)|<|S|$ for some $S\subseteq X'$. Put $s'=|S|$
+and $B'=B\setminus N(S)$. Since $|N(S)|<s'\leq |X'|\leq |B|$, the set $B'$ is
+non-empty. By the definition of $N(S)$, every $a\in S$ and every $b\in B'$ satisfy
+$a+b\in F$; hence
 \[
 S+B'\subseteq F,\qquad\text{so}\qquad |S+B'|\leq |F|=s-1.
 \]
-On the other hand, the Cauchy--Davenport inequality for cyclic groups (a special
-case of Kneser's theorem) states that for nonempty $X,Y\subseteq\Z_n$,
+Cauchy--Davenport (valid in $\Z_p$ for prime $p$) gives
+$|S+B'|\geq\min(p,\,s'+|B'|-1)$. If $s'+|B'|-1\geq p$ then $|S+B'|\geq p>s-1$,
+contrary to $|S+B'|\leq s-1$. Otherwise $|S+B'|\geq s'+|B'|-1$, and combining with
+$|S+B'|\leq s-1$ gives $|B'|\leq s-s'$. Hence
 \[
-|X+Y|\ \geq\ \min\bigl(n,\ |X|+|Y|-1\bigr).
+|N(S)|=k-|B'|\ \geq\ k-s+s'\ \geq\ s',
 \]
-Applying it to $S$ and $B'$ (both nonempty, $|S|=s\leq n$) gives
-\[
-|S+B'|\ \geq\ \min\bigl(n,\ s+|B'|-1\bigr)\ \geq\ \min(n,s)=s,
-\]
-a contradiction. \qed
+because $k=|B|\geq s$. This contradicts $|N(S)|<|S|=s'$. \qed
 \end{proof}
+
+\begin{remark}[The composite-modulus case; the failure is the periodic one]\label{rem:hall-composite}
+The primality hypothesis is \emph{essential}, and the proof above shows exactly why.
+In $\Z_4$ take $A=B=\{0,1,2\}$, $X'=A$ and $F=\{0,2\}$ (so $|F|=s-1$): row $0$
+and row $2$ each have only column $1$ available, so no matching saturates $X'$.
+The reason is that the bound $|X+Y|\geq\min(n,|X|+|Y|-1)$, which Cauchy--Davenport
+gives for prime $n$, is valid in $\Z_n$ only when $X+Y$ is \emph{aperiodic}; in
+general Kneser's theorem gives
+$|X+Y|\geq|X+H|+|Y+H|-|H|$ with $H$ the stabiliser of $X+Y$, and the displayed bound
+recovers the Cauchy--Davenport value only for $H=\{0\}$. Periodicity is precisely
+the mechanism behind the obstruction discussed in Section~\ref{sec:attack}, so this
+lemma must not be used for composite $n$ without an aperiodicity hypothesis.
+\end{remark}
 
 \begin{remark}\label{rem:hall-meaning}
 Lemma~\ref{lem:hall} says that a subsquare of a cyclic group table is \emph{robust}

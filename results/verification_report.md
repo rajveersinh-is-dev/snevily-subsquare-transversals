@@ -74,9 +74,10 @@ conjecture is open in general.
 python experiments/src/abelian_scan.py --maxorder 24 --kmax 3
 ```
 
-Output: `results/verification_abelian.txt` (exit code 0). Every finite abelian group
-of order $\le24$ is enumerated (59 such groups), and every pair of $k$-subsets for
-$k\le3$ is tested.
+Output: `results/verification_abelian.txt` (exit code 0). Every abelian group
+of order $\le24$ is enumerated (53 invariant-factor presentations, which cover the 37
+isomorphism classes; the enumeration is deliberately not canonicalised, so some groups
+appear more than once), and every pair of $k$-subsets for $k\le3$ is tested.
 
 Findings:
 

@@ -104,6 +104,61 @@ def test_caesar_obstruction_has_no_transversal():
                 assert count_transversals(sorted(A), sorted(B), n) == 0, (n, a, b)
 
 
+def test_hall_type_lemma_prime_modulus():
+    """Lemma L3 (paper, Lem. 4.3) holds for prime n.
+
+    For A,B in Z_n, |A|=|B|=k, X' subset A with |X'|=s and any set F of s-1
+    symbols, the cells of A x B whose symbol lies outside F contain a matching
+    saturating X'.
+    """
+    for n in (2, 3, 5, 7, 11):
+        for k in range(1, min(n, 3) + 1):
+            for A in itertools.combinations(range(n), k):
+                for B in itertools.combinations(range(n), k):
+                    AB = sorted({(a + b) % n for a in A for b in B})
+                    for Xp in itertools.combinations(A, min(k, 2)):
+                        s = len(Xp)
+                        if s < 1:
+                            continue
+                        for F in itertools.combinations(AB, s - 1):
+                            F = set(F)
+                            # bipartite graph: Xp x B, edge if a+b not in F
+                            adj = {a: [b for b in B if (a + b) % n not in F] for a in Xp}
+                            assert _has_matching_saturating(Xp, adj, n), (n, k, A, B, Xp, F)
+
+
+def _has_matching_saturating(rows, adj, n):
+    """Backtracking search for a matching saturating `rows`."""
+    used = set()
+
+    def rec(i):
+        if i == len(rows):
+            return True
+        a = rows[i]
+        for b in adj[a]:
+            if b in used:
+                continue
+            used.add(b)
+            if rec(i + 1):
+                return True
+            used.remove(b)
+        return False
+
+    return rec(0)
+
+
+def test_hall_type_lemma_counterexample_composite():
+    """The composite-modulus version of Lemma L3 is FALSE.
+
+    Z_4, A = B = {0,1,2}, X' = A (s = 3), F = {0,2} (|F| = s-1): rows 0 and 2
+    each have only column 1 available, so no matching saturates X'.
+    """
+    n, A, B = 4, (0, 1, 2), (0, 1, 2)
+    F = {0, 2}
+    adj = {a: [b for b in B if (a + b) % n not in F] for a in A}
+    assert not _has_matching_saturating(A, adj, n)
+
+
 def main() -> int:
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0

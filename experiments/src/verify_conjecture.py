@@ -80,19 +80,18 @@ def is_even_coset_pair(A: frozenset[int], B: frozenset[int], n: int) -> bool:
 
 
 def is_periodic(S: frozenset[int], n: int) -> bool:
-    """S is a union of cosets of some nontrivial subgroup of Z_n."""
-    for H in subgroups_even_order(n):
-        for a0 in S:
-            if frozenset((x - a0) % n for x in S) == H:
-                return True
-    # also check odd-order subgroups (a union of cosets of an odd-order subgroup has
-    # odd size, but the definition allows any nontrivial subgroup)
-    for d in range(n):
+    """S is a union of cosets of some nontrivial subgroup of Z_n.
+
+    Definition (paper, Def. 2.2): A is H-periodic if A is a union of cosets of H.
+    Equivalently S + h = S for every h in H.
+    """
+    for d in range(1, n):
         H = frozenset((d * i) % n for i in range(n))
-        if len(H) > 1 and H not in subgroups_even_order(n):
-            for a0 in S:
-                if frozenset((x - a0) % n for x in S) == H:
-                    return True
+        if len(H) < 2:
+            continue
+        # S must be a union of H-cosets: S + h = S for all h in H
+        if all(frozenset((x + h) % n for x in S) == S for h in H):
+            return True
     return False
 
 
@@ -111,6 +110,7 @@ def main() -> None:
     periodic_fail = []
     t = None
     total_pairs = 0
+    skipped = 0
     for n in range(2, args.nmax + 1):
         if n % 2:
             continue
@@ -120,6 +120,7 @@ def main() -> None:
                 continue
             subs = list(itertools.combinations(range(n), k))
             if len(subs) ** 2 > args.max_pairs:
+                skipped += 1
                 print(f"  Z_{n:2d} k={k}: SKIPPED (would examine {len(subs) ** 2} pairs > "
                       f"--max-pairs={args.max_pairs})", flush=True)
                 continue
@@ -144,6 +145,9 @@ def main() -> None:
                   f"(coset-obstruction expected: {'yes' if no_trans else 'no'})", flush=True)
 
     print()
+    print(f"cells skipped (above --max-pairs): {skipped}")
+    if skipped:
+        print("NOTE: the claimed range was NOT fully covered; see the 'SKIPPED' lines above.")
     print(f"pairs examined: {total_pairs}")
     print(f"violations of Snevily's cyclic conjecture: {len(failures)}")
     print(f"violations of the t-invariance structural lemma: {len(lemma_fail)}")

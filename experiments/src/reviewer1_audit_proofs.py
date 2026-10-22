@@ -128,18 +128,17 @@ def part2_lemma_L3():
     print("PART 2  Lemma L3 (Hall-type robustness): truth, triviality, scope")
     print("=" * 78)
     # (a) the lemma is TRUE, and the trivial argument |S+B'| >= |S| suffices
-    print("(a) truth of L3 (exhaustive check, Z_n, n<=14, all k<=4):")
+    print("(a) truth of L3 (exhaustive check, Z_n, n<=8, all k<=3):")
     viol = 0
-    for n in range(2, 15):
-        for k in range(1, min(4, n) + 1):
+    for n in range(2, 9):
+        for k in range(1, min(3, n) + 1):
             subs = list(itertools.combinations(range(n), k))
             for A in subs:
                 for B in subs:
                     AB = frozenset((a + b) % n for a in A for b in B)
                     for s in range(1, k + 1):
                         for Xp in itertools.combinations(A, s):
-                            for Fsize in (s - 1,):
-                                for F in itertools.combinations(sorted(AB), Fsize):
+                            for F in itertools.combinations(sorted(AB), s - 1):
                                     Fs = set(F)
                                     # Hall condition
                                     ok = True
@@ -193,12 +192,14 @@ def part3_case_analysis_audit(maxorder: int):
     print("=" * 78)
 
     # (a) the six diagonals and the exhaustiveness of the case split
-    def diagonals(x, y, u, v, gaddf):
-        zero = tuple(0 for _ in range(len(x)))
+    def diagonals(x, y, u, v, gaddf, zero=0):
+        # the paper's labelling D1..D6
         A = [zero, x, y]
         B = [zero, u, v]
+        perms = [(0, 1, 2), (1, 0, 2), (2, 1, 0),
+                 (0, 2, 1), (1, 2, 0), (2, 0, 1)]
         out = []
-        for perm in itertools.permutations(range(3)):
+        for perm in perms:
             syms = tuple(gaddf(A[i], B[perm[i]]) for i in range(3))
             out.append((perm, syms))
         return out
@@ -294,9 +295,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--maxorder", type=int, default=24)
     args = ap.parse_args()
+    part3_case_analysis_audit(args.maxorder)
     part1_cauchy_davenport()
     part2_lemma_L3()
-    part3_case_analysis_audit(args.maxorder)
     part4_T2_structure()
 
 

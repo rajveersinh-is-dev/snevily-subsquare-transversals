@@ -216,6 +216,32 @@ novelty of the $3\times3$ statement not established; the small computational ran
 are recorded as *unresolved* in `docs/adversarial_reviews.md` and in
 `docs/limitations.md`.
 
+### Phase 10 (proof auditor) — a false lemma and a false symmetry, both repaired
+
+The proof-auditor persona returned a full report (recorded in
+`docs/adversarial_reviews.md`) and found two defects that invalidate statements as
+previously written:
+
+1. **Lemma L3 (the Hall-type hypothesis check) was FALSE.** The proof used
+   $|X+Y|\ge\min(n,|X|+|Y|-1)$ for cyclic groups; that is the *Cauchy\u2013Davenport*
+   bound and is valid only for **prime** $n$ (or for aperiodic sumsets); for general
+   $\Z_n$ only Kneser's form holds. The audit supplied the counterexample
+   ($\Z_4$, $A=B=\{0,1,2\}$, $X'=A$, $F=\{0,2\}$) and showed that the prime-modulus
+   version is true. **Repair:** L3 restricted to prime $n$ with a corrected proof; the
+   composite-modulus version retracted; a regression test added that checks the prime
+   version and asserts the composite counterexample.
+2. **The Case II reduction in the $3\times3$ proof used a false symmetry.** Swapping
+   $A$ and $B$ does not turn Case II into Case I. **Repair:** the correct symmetry
+   (simultaneous relabelling of the two non-base elements of $A$ and of $B$) is used
+   instead, and it was verified symbolically by the auditor.
+3. **The "exact verified range" was overstated in six documents** ($k=3$ stops at
+   $n=22$, not $n=38$; 49 of 114 cells were skipped). **Repair:** corrected everywhere,
+   and the script now reports skipped cells loudly.
+4. Smaller defects (algebra slip, ill-typed observation, `is_periodic` implementing a
+   different definition from Def. 2.2, wrong group count, cross-reference drift,
+   `proofs/`-mirror divergence) were also repaired; see the table in
+   `docs/adversarial_reviews.md`.
+
 ## Known gaps at the end of the project
 
 * The general odd-$k$ case (Corollary 1.4 of the paper) is **not** proved; it is
