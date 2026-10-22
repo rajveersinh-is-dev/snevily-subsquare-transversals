@@ -74,20 +74,29 @@ conjecture is open in general.
 python experiments/src/abelian_scan.py --maxorder 24 --kmax 3
 ```
 
-Output: `results/verification_abelian.txt`. Every finite abelian group of order $\le24$
-is enumerated (there are 59 such groups), and every pair of $k$-subsets for
+Output: `results/verification_abelian.txt` (exit code 0). Every finite abelian group
+of order $\le24$ is enumerated (59 such groups), and every pair of $k$-subsets for
 $k\le3$ is tested.
 
 Findings:
 
-* **$k=3$: zero transversal-free subsquares in every abelian group of order $\le24$** —
-  consistent with Theorem T1, which proves it for *all* finite abelian groups.
-* **$k=2$:** the number of transversal-free pairs matches Theorem T2 exactly. E.g. in
-  $\mathbb{Z}_2\times\mathbb{Z}_{12}$ there are $432$ such pairs: the group has $3$
-  elements of order $2$, hence $3$ subgroups of order $2$, and each contributes
-  $(24/2)^2=144$ pairs of translates — $3\cdot144=432$, exactly the enumerated
-  count. The same agreement holds for $\mathbb{Z}_2^2\times\mathbb{Z}_6$ ($7$
-  involutions $\Rightarrow 7\cdot144=1008$).
+* **$k=3$: zero transversal-free subsquares in every abelian group of order $\le24$**
+  \u2014 consistent with Theorem T1, which proves it for *all* finite abelian groups.
+* **$k=2$: the enumerated counts agree *exactly* with the prediction of Theorem T2**
+  (number of order-$2$ subgroups $\times$ $(|G|/2)^2$ pairs of translates):
+
+  | group | order-2 subgroups | predicted | enumerated |
+  |---|---:|---:|---:|
+  | $\mathbb{Z}_{24}$ | 1 | 144 | 144 |
+  | $\mathbb{Z}_2\times\mathbb{Z}_{12}$ | 3 | 432 | 432 |
+  | $\mathbb{Z}_3\times\mathbb{Z}_8$ | 1 | 144 | 144 |
+  | $\mathbb{Z}_4\times\mathbb{Z}_6$ | 3 | 432 | 432 |
+  | $\mathbb{Z}_2\times\mathbb{Z}_2\times\mathbb{Z}_6$ | 7 | 1008 | 1008 |
+  | $\mathbb{Z}_2\times\mathbb{Z}_2\times\mathbb{Z}_2\times\mathbb{Z}_3$ | 7 | 1008 | 1008 |
+
+  This is a non-trivial agreement: the enumeration makes no use of Theorem T2, and
+  the identity "number of transversal-free $2\times2$ subsquares = (number of
+  order-$2$ subgroups) $\times$ $(|G|/2)^2$" is predicted by the theorem alone.
 * $k=1$: none (a single cell is trivially a transversal).
 
 ### 3.3 The order-4 case in abelian groups (refinement of the conjecture)
